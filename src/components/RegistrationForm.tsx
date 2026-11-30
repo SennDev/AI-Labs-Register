@@ -10,11 +10,16 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Copy,
+  Download,
   Loader2,
   PlusCircle,
+  RotateCcw,
   Send,
+  Sparkles,
   User,
   Users,
+  WifiOff,
 } from 'lucide-react';
 import type { ThemeMode } from '../App';
 import { TRANSLATIONS, type Language } from '../utils/i18n';
@@ -30,10 +35,17 @@ import {
   validateField,
   validateRegistrationForm,
   type ChallengeCategory,
-  type ParticipationModality,
   type RegistrationFormInput,
   type ValidationErrors,
 } from '../utils/validation';
+import {
+  DRAFT_STORAGE_KEY,
+  EMPTY_REGISTRATION_INPUT,
+  formatReceiptText,
+  hasMeaningfulDraft,
+  parseDraftJson,
+  type ReceiptData,
+} from '../utils/registrationHelpers';
 import { submitChallengeRegistration } from '../firebase-config';
 import { triggerRipple } from './Navbar';
 
@@ -43,30 +55,7 @@ interface RegistrationFormProps {
   templateRequest: { text: string; nonce: number } | null;
 }
 
-interface SubmittedReceipt {
-  folio: string;
-  fullName: string;
-  email: string;
-  department: string;
-  challengeTitle: string;
-  category: ChallengeCategory;
-  modality: ParticipationModality;
-  teammates: string;
-  submittedAt: Date;
-}
-
-const INITIAL_INPUT: RegistrationFormInput = {
-  fullName: '',
-  email: '',
-  departmentSelect: '',
-  departmentDetail: '',
-  challengeTitle: '',
-  problemDescription: '',
-  category: '',
-  modality: 'Individual',
-  teammates: '',
-  commitmentAccepted: false,
-};
+const INITIAL_INPUT: RegistrationFormInput = EMPTY_REGISTRATION_INPUT;
 
 export function RegistrationForm({
   theme,
@@ -77,16 +66,40 @@ export function RegistrationForm({
   const tForm = TRANSLATIONS[lang].form;
   const tReceipt = TRANSLATIONS[lang].receipt;
 
-  const [form, setForm] = useState<RegistrationFormInput>(INITIAL_INPUT);
+  const [initialDraftState] = useState<{
+    data: RegistrationFormInput;
+    restored: boolean;
+  }>(() => {
+    try {
+      const parsed = parseDraftJson(
+        window.localStorage.getItem(DRAFT_STORAGE_KEY)
+      );
+      if (parsed) {
+        return { data: parsed, restored: true };
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return { data: INITIAL_INPUT, restored: false };
+  });
+
+  const [form, setForm] = useState<RegistrationFormInput>(initialDraftState.data);
+  const [draftRestored, setDraftRestored] = useState<boolean>(
+    initialDraftState.restored
+  );
   const [touched, setTouched] = useState<
     Partial<Record<keyof RegistrationFormInput, boolean>>
   >({});
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitErrorKind, setSubmitErrorKind] = useState<
-    'cooldown' | 'network' | null
+    'cooldown' | 'network' | 'offline' | null
   >(null);
-  const [receipt, setReceipt] = useState<SubmittedReceipt | null>(null);
+  const [isOffline, setIsOffline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine === false : false
+  );
+  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
+  const [copiedReceipt, setCopiedReceipt] = useState(false);
   const [cooldownSeconds, setCooldownSeconds] = useState<number>(() => {
     try {
       const saved = window.localStorage.getItem(COOLDOWN_STORAGE_KEY);
@@ -99,6 +112,7 @@ export function RegistrationForm({
 
   const problemTextareaRef = useRef<HTMLTextAreaElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   // Re-translate active validation errors immediately when user switches ES/EN
   useEffect(() => {
@@ -117,6 +131,42 @@ export function RegistrationForm({
       return nextErrors;
     });
   }, [lang, form]);
+
+  // Persist draft automatically while filling form (never post-submit)
+  useEffect(() => {
+    if (receipt) {
+      return;
+    }
+    try {
+      if (hasMeaningfulDraft(form)) {
+        window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(form));
+      } else {
+        window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [form, receipt]);
+
+  // Listen to browser online/offline transitions
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOffline(false);
+      setSubmitErrorKind((prev) => (prev === 'offline' ? null : prev));
+    };
+    const handleOffline = () => {
+      setIsOffline(true);
+    };
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   // Update local cooldown countdown every second while active
   useEffect(() => {
@@ -291,6 +341,12 @@ export function RegistrationForm({
       return;
     }
 
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setIsOffline(true);
+      setSubmitErrorKind('offline');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitErrorKind(null);
 
@@ -302,9 +358,11 @@ export function RegistrationForm({
       const now = Date.now();
       try {
         window.localStorage.setItem(COOLDOWN_STORAGE_KEY, String(now));
+        window.localStorage.removeItem(DRAFT_STORAGE_KEY);
       } catch {
         // Ignore storage errors
       }
+      setDraftRestored(false);
       setCooldownSeconds(getRemainingCooldownSeconds(now, now));
 
       setReceipt({
@@ -320,17 +378,119 @@ export function RegistrationForm({
       });
     } catch (error) {
       console.error('Error saving registration to Firestore:', error);
-      setSubmitErrorKind('network');
+      setSubmitErrorKind(
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? 'offline'
+          : 'network'
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleRegisterAnother = () => {
+  const handleClearDraft = () => {
+    try {
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
     setForm(INITIAL_INPUT);
+    setDraftRestored(false);
     setTouched({});
     setErrors({});
     setSubmitErrorKind(null);
+  };
+
+  const handleApplyQuickExample = (
+    exampleText: string,
+    suggestedCategory?: ChallengeCategory
+  ) => {
+    setForm((prev) => {
+      const next: RegistrationFormInput = {
+        ...prev,
+        problemDescription: exampleText,
+        category: prev.category || suggestedCategory || prev.category,
+      };
+      const problemErr = validateField('problemDescription', next, lang);
+      const catErr = validateField('category', next, lang);
+      setErrors((prevErrors) => {
+        const updated = { ...prevErrors };
+        if (problemErr) {
+          updated.problemDescription = problemErr;
+        } else {
+          delete updated.problemDescription;
+        }
+        if (next.category && !catErr) {
+          delete updated.category;
+        }
+        return updated;
+      });
+      return next;
+    });
+    setTouched((prev) => ({
+      ...prev,
+      problemDescription: true,
+      ...(suggestedCategory ? { category: true } : {}),
+    }));
+    window.setTimeout(() => {
+      problemTextareaRef.current?.focus();
+    }, 80);
+  };
+
+  const handleCopyReceipt = async () => {
+    if (!receipt) {
+      return;
+    }
+    const text = formatReceiptText(receipt, lang);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+    setCopiedReceipt(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedReceipt(false);
+    }, 2400);
+  };
+
+  const handleDownloadReceipt = () => {
+    if (!receipt) {
+      return;
+    }
+    const text = formatReceiptText(receipt, lang);
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${tReceipt.downloadFilenamePrefix}${receipt.folio}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRegisterAnother = () => {
+    setForm(INITIAL_INPUT);
+    setDraftRestored(false);
+    setTouched({});
+    setErrors({});
+    setSubmitErrorKind(null);
+    setCopiedReceipt(false);
     setReceipt(null);
   };
 
@@ -344,11 +504,44 @@ export function RegistrationForm({
       : './assets/Icono_Turquesa.png';
 
   const submitErrorMessage =
-    submitErrorKind === 'cooldown'
-      ? tForm.cooldownError(cooldownSeconds)
-      : submitErrorKind === 'network'
-        ? tForm.submitError
-        : null;
+    submitErrorKind === 'offline'
+      ? tForm.offlineError
+      : submitErrorKind === 'cooldown'
+        ? tForm.cooldownError(cooldownSeconds)
+        : submitErrorKind === 'network'
+          ? tForm.submitError
+          : null;
+
+  const hasDraftContent = hasMeaningfulDraft(form);
+  const activeCategory = (
+    CHALLENGE_CATEGORIES as readonly string[]
+  ).includes(form.category)
+    ? (form.category as ChallengeCategory)
+    : null;
+
+  const quickExamplesList: Array<{
+    label: string;
+    text: string;
+    category: ChallengeCategory;
+  }> = activeCategory
+    ? tForm.categoryExamples[activeCategory].map((item) => ({
+        ...item,
+        category: activeCategory,
+      }))
+    : [
+        {
+          ...tForm.categoryExamples['Automatización de tareas repetitivas'][0],
+          category: 'Automatización de tareas repetitivas',
+        },
+        {
+          ...tForm.categoryExamples['Análisis y cruce de datos'][0],
+          category: 'Análisis y cruce de datos',
+        },
+        {
+          ...tForm.categoryExamples['Gestión documental / reportes'][0],
+          category: 'Gestión documental / reportes',
+        },
+      ];
 
   if (receipt) {
     const formattedDate = new Intl.DateTimeFormat(tReceipt.dateLocale, {
@@ -357,7 +550,7 @@ export function RegistrationForm({
     }).format(receipt.submittedAt);
 
     return (
-      <section id="registro" className="scroll-mt-20 py-10 sm:py-16 px-4 sm:px-6">
+      <section id="registro" className="scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-16 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
           <div
             role="status"
@@ -463,6 +656,48 @@ export function RegistrationForm({
               </div>
             </dl>
 
+            {/* Copy & Download Receipt Actions */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <button
+                type="button"
+                data-testid="copy-receipt-btn"
+                onClick={(e) => {
+                  triggerRipple(e);
+                  void handleCopyReceipt();
+                }}
+                className="btn-neo inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer min-h-[42px]"
+              >
+                {copiedReceipt ? (
+                  <Check
+                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy
+                    className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{copiedReceipt ? tReceipt.copiedBtn : tReceipt.copyBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="download-receipt-btn"
+                onClick={(e) => {
+                  triggerRipple(e);
+                  handleDownloadReceipt();
+                }}
+                className="btn-neo inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer min-h-[42px]"
+              >
+                <Download
+                  className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF]"
+                  aria-hidden="true"
+                />
+                <span>{tReceipt.downloadBtn}</span>
+              </button>
+            </div>
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#002733]/10 dark:border-white/10">
               <div className="flex items-center gap-2 text-xs text-[#002733]/75 dark:text-[#CBE0E0]">
                 <Clock
@@ -500,10 +735,10 @@ export function RegistrationForm({
   }
 
   return (
-    <section id="registro" className="scroll-mt-20 py-10 sm:py-16 px-4 sm:px-6">
+    <section id="registro" className="scroll-mt-28 lg:scroll-mt-20 py-10 sm:py-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <div className="neo-surface-elevated rounded-3xl p-6 sm:p-10 md:p-12 reveal-item is-visible">
-          <div className="mb-8 pb-6 border-b border-[#002733]/10 dark:border-white/10">
+          <div className="mb-7 pb-6 border-b border-[#002733]/10 dark:border-white/10">
             <p className="text-sm font-semibold text-[#008C82] dark:text-[#2DD4BF] mb-2">
               {tForm.kicker}
             </p>
@@ -513,6 +748,48 @@ export function RegistrationForm({
             <p className="mt-2 text-sm sm:text-base text-[#002733]/75 dark:text-[#CBE0E0] leading-relaxed max-w-2xl">
               {tForm.subtitle}
             </p>
+
+            {(draftRestored || hasDraftContent) && (
+              <div
+                data-testid="draft-status-bar"
+                className="mt-5 neo-inset rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+              >
+                <div className="flex items-center gap-2 text-[#002733]/85 dark:text-[#E6F2F2]">
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold">
+                    {draftRestored ? tForm.draftRestored : tForm.draftSavedNote}
+                  </span>
+                  {draftRestored && (
+                    <span className="hidden sm:inline text-[#002733]/65 dark:text-[#9FC0C0]">
+                      · {tForm.draftSavedNote}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  data-testid="clear-draft-btn"
+                  onClick={handleClearDraft}
+                  className="btn-neo inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer min-h-[34px]"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{tForm.clearDraftBtn}</span>
+                </button>
+              </div>
+            )}
+
+            {isOffline && (
+              <div
+                role="status"
+                data-testid="offline-banner"
+                className="mt-4 rounded-2xl bg-[#fef2f2] dark:bg-[#2A1216] border border-[#b42318]/25 dark:border-[#F97066]/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#b42318] dark:text-[#FDA29B]"
+              >
+                <WifiOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{tForm.offlineBanner}</span>
+              </div>
+            )}
           </div>
 
           <form
@@ -880,6 +1157,45 @@ export function RegistrationForm({
                   {cleanProblemLength} / {FIELD_LIMITS.problemDescriptionMax}{' '}
                   {tForm.charsUnit}
                 </span>
+              </div>
+
+              {/* Category-based 1-click quick examples */}
+              <div
+                data-testid="category-quick-examples"
+                className="mb-3 neo-surface-sm rounded-2xl p-3.5"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#008C82] dark:text-[#2DD4BF] mb-2">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {activeCategory
+                      ? tForm.quickExamplesFor(tForm.categories[activeCategory])
+                      : tForm.quickExamplesTitle}
+                  </span>
+                </div>
+                {!activeCategory && (
+                  <p className="text-xs text-[#002733]/65 dark:text-[#9FC0C0] mb-2.5">
+                    {tForm.quickExamplesDefaultHint}
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  {quickExamplesList.map((ex, idx) => (
+                    <button
+                      key={`${ex.category}-${ex.label}`}
+                      type="button"
+                      data-testid={`quick-example-${idx}`}
+                      onClick={(e) => {
+                        triggerRipple(e);
+                        handleApplyQuickExample(ex.text, ex.category);
+                      }}
+                      className="btn-neo inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-left cursor-pointer min-h-[36px]"
+                    >
+                      <span>{ex.label}</span>
+                      <span className="text-[11px] font-bold text-[#008C82] dark:text-[#C2FE06] whitespace-nowrap">
+                        + {tForm.insertExampleAction}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <textarea

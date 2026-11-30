@@ -29,11 +29,18 @@
           if (window.localStorage.getItem('ia_labs_theme') === 'dark') {
             document.documentElement.classList.add('dark');
           }
-          var savedLang = window.localStorage.getItem('ia_labs_lang');
-          if (savedLang === 'en' || savedLang === 'es') {
-            document.documentElement.lang = savedLang;
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          if (urlLang) {
+            urlLang = urlLang.trim().toLowerCase();
+          }
+          if (urlLang === 'en' || urlLang === 'es') {
+            document.documentElement.lang = urlLang;
+            window.localStorage.setItem('ia_labs_lang', urlLang);
           } else {
-            document.documentElement.lang = 'es';
+            var savedLang = window.localStorage.getItem('ia_labs_lang');
+            document.documentElement.lang =
+              savedLang === 'en' || savedLang === 'es' ? savedLang : 'es';
           }
         } catch (e) {}
       })();

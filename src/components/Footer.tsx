@@ -38,6 +38,9 @@ export function Footer({ lang }: FooterProps) {
           <a href="#guia" className="hover:text-[#C2FE06] transition-colors">
             {t.guide}
           </a>
+          <a href="#faq" className="hover:text-[#C2FE06] transition-colors">
+            {t.faq}
+          </a>
           <a href="#registro" className="hover:text-[#C2FE06] transition-colors">
             {t.registration}
           </a>

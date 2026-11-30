@@ -73,10 +73,10 @@ export function Navbar({
           )}
         </a>
 
-        {/* Zone 2: Navigation links */}
+        {/* Zone 2: Desktop Navigation links */}
         <nav
           aria-label={t.primaryNavAria}
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#002733]/80 dark:text-[#D5E6E6]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#002733]/80 dark:text-[#D5E6E6]"
         >
           <a
             href="#inicio"
@@ -89,6 +89,12 @@ export function Navbar({
             className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
           >
             {t.guide}
+          </a>
+          <a
+            href="#faq"
+            className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
+          >
+            {t.faq}
           </a>
           <a
             href="#registro"
@@ -165,6 +171,38 @@ export function Navbar({
           </button>
         </div>
       </div>
+
+      {/* Compact quick navigation strip for mobile & tablet (<1024px) */}
+      <nav
+        aria-label={t.mobileNavAria}
+        data-testid="mobile-quick-nav"
+        className="lg:hidden border-t border-[#002733]/8 dark:border-white/10 px-3 sm:px-6 h-10 flex items-center justify-around gap-2 text-xs font-semibold text-[#002733]/80 dark:text-[#D5E6E6]"
+      >
+        <a
+          href="#inicio"
+          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+        >
+          {t.overview}
+        </a>
+        <a
+          href="#guia"
+          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+        >
+          {t.guide}
+        </a>
+        <a
+          href="#faq"
+          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+        >
+          {t.faq}
+        </a>
+        <a
+          href="#registro"
+          className="px-2 py-1.5 rounded-lg text-[#008C82] dark:text-[#C2FE06] font-bold hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+        >
+          {t.registration}
+        </a>
+      </nav>
     </header>
   );
 }

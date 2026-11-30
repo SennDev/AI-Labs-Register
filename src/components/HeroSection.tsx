@@ -18,7 +18,7 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
   return (
     <section
       id="inicio"
-      className="scroll-mt-20 pt-8 pb-12 sm:pt-12 sm:pb-16 px-4 sm:px-6"
+      className="scroll-mt-28 lg:scroll-mt-20 pt-8 pb-12 sm:pt-12 sm:pb-16 px-4 sm:px-6"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">

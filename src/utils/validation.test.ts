@@ -150,6 +150,17 @@ test('every stored category and modality has translations in both es and en', ()
     assert.ok(TRANSLATIONS[lang].splash.title.length > 0);
     assert.ok(TRANSLATIONS[lang].splash.status.length > 0);
     assert.ok(TRANSLATIONS[lang].splash.kicker.length > 0);
+    assert.ok(TRANSLATIONS[lang].faq.items.length >= 3);
+    for (const cat of CHALLENGE_CATEGORIES) {
+      const examples = TRANSLATIONS[lang].form.categoryExamples[cat];
+      assert.ok(examples.length >= 2, `Missing examples for ${cat} (${lang})`);
+      for (const ex of examples) {
+        assert.ok(
+          ex.text.length >= 80,
+          `Example "${ex.label}" (${lang}) is shorter than 80 chars`
+        );
+      }
+    }
   }
 });
 

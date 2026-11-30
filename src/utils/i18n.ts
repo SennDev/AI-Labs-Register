@@ -4,16 +4,49 @@ export type Language = 'es' | 'en';
 
 export const LANG_STORAGE_KEY = 'ia_labs_lang';
 
+/**
+ * Resolve initial UI language giving priority to ?lang=es|en URL parameter,
+ * then persisted localStorage preference, defaulting to 'es'.
+ */
+export function resolveInitialLanguage(
+  search: string,
+  storedLang: string | null | undefined
+): Language {
+  try {
+    const params = new URLSearchParams(search);
+    const paramLang = params.get('lang')?.trim().toLowerCase();
+    if (paramLang === 'es' || paramLang === 'en') {
+      return paramLang;
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+
+  if (storedLang === 'es' || storedLang === 'en') {
+    return storedLang;
+  }
+
+  return 'es';
+}
+
 export function getInitialLanguage(): Language {
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === 'en' || saved === 'es') {
-      return saved;
-    }
+    return resolveInitialLanguage(window.location.search, saved);
   } catch {
-    // Ignore storage errors
+    return 'es';
   }
-  return 'es';
+}
+
+export interface CategoryQuickExample {
+  label: string;
+  text: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface TranslationDictionary {
@@ -29,8 +62,10 @@ export interface TranslationDictionary {
   nav: {
     homeAria: string;
     primaryNavAria: string;
+    mobileNavAria: string;
     overview: string;
     guide: string;
+    faq: string;
     registration: string;
     switchToLight: string;
     switchToDark: string;
@@ -74,10 +109,21 @@ export interface TranslationDictionary {
       example: string;
     }>;
   };
+  faq: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    items: FaqItem[];
+  };
   form: {
     kicker: string;
     title: string;
     subtitle: string;
+    draftRestored: string;
+    draftSavedNote: string;
+    clearDraftBtn: string;
+    offlineBanner: string;
+    offlineError: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
     fullNameHint: string;
@@ -95,6 +141,11 @@ export interface TranslationDictionary {
     titleHint: string;
     categoryLabel: string;
     categories: Record<ChallengeCategory, string>;
+    quickExamplesTitle: string;
+    quickExamplesFor: (catLabel: string) => string;
+    quickExamplesDefaultHint: string;
+    insertExampleAction: string;
+    categoryExamples: Record<ChallengeCategory, CategoryQuickExample[]>;
     problemLabel: string;
     problemPlaceholder: string;
     charsUnit: string;
@@ -127,6 +178,10 @@ export interface TranslationDictionary {
     categoryModalityLabel: string;
     challengeTitleLabel: string;
     teamMembersLabel: string;
+    copyBtn: string;
+    copiedBtn: string;
+    downloadBtn: string;
+    downloadFilenamePrefix: string;
     cooldownActive: (seconds: number) => string;
     cooldownReady: string;
     registerAnotherBtn: string;
@@ -136,6 +191,7 @@ export interface TranslationDictionary {
     navAria: string;
     overview: string;
     guide: string;
+    faq: string;
     registration: string;
     copyright: string;
   };
@@ -160,8 +216,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     nav: {
       homeAria: 'Inicio de Procurement Academy IA Labs',
       primaryNavAria: 'Navegación principal',
+      mobileNavAria: 'Navegación rápida móvil',
       overview: 'Convocatoria',
-      guide: 'Cómo plantearlo',
+      guide: 'Guía',
+      faq: 'FAQ',
       registration: 'Postulación',
       switchToLight: 'Cambiar a modo claro',
       switchToDark: 'Cambiar a modo oscuro',
@@ -247,11 +305,50 @@ Explica qué te gustaría lograr o validar en las sesiones de IA Labs en enero.`
         },
       ],
     },
+    faq: {
+      kicker: 'Preguntas frecuentes',
+      title: 'Dudas rápidas antes de postular',
+      subtitle:
+        'Todo lo que necesitas saber sobre privacidad, dedicación y formato de participación.',
+      items: [
+        {
+          id: 'privacy',
+          question: '¿Cómo se protege la confidencialidad de mi caso y mi correo?',
+          answer:
+            'Tu correo y la descripción del problema se cifran directamente en tu navegador (RSA-OAEP 2048 bits + AES-256-GCM) antes de enviarse. La base de datos bloquea lecturas públicas y la llave privada permanece offline únicamente con el equipo organizador.',
+        },
+        {
+          id: 'commitment',
+          question: '¿Qué dedicación de tiempo requieren las sesiones de enero?',
+          answer:
+            'Se contemplan sesiones prácticas guiadas durante enero para acotar el reto, diseñar el flujo con IA y validar un prototipo funcional aplicado a tu operación sin necesidad de saber programar.',
+        },
+        {
+          id: 'multiple',
+          question: '¿Puedo postular más de un reto o participar en equipo?',
+          answer:
+            'Sí. Puedes enviar casos distintos (respetando la pausa de seguridad entre envíos) y elegir la modalidad “En equipo” para registrar a compañeros de tu gerencia o célula que colaborarán contigo.',
+        },
+        {
+          id: 'eligibility',
+          question: '¿Qué correos están habilitados para registrarse?',
+          answer:
+            'El registro está limitado a direcciones institucionales o autorizadas terminadas en @vw.com.mx, @proveed-vw.com.mx u @outlook.com.',
+        },
+      ],
+    },
     form: {
       kicker: 'Formulario de inscripción',
       title: 'Postula tu reto para IA Labs · Enero',
       subtitle:
         'Completa los campos con la descripción de tu problema operativo. Todas las postulaciones se cifran en el navegador y se guardan de forma privada.',
+      draftRestored: 'Borrador restaurado',
+      draftSavedNote: 'Tu progreso se guarda automáticamente en este navegador.',
+      clearDraftBtn: 'Limpiar borrador',
+      offlineBanner:
+        'Sin conexión a internet. Puedes seguir redactando tu borrador y enviarlo en cuanto recuperes la red.',
+      offlineError:
+        'No detectamos conexión a internet en este momento. Conéctate e intenta enviar tu postulación nuevamente.',
       fullNameLabel: 'Nombre completo',
       fullNamePlaceholder: 'Ej. Laura Hernández Vázquez',
       fullNameHint: 'Mínimo 5 caracteres, solo letras y espacios.',
@@ -278,6 +375,63 @@ Explica qué te gustaría lograr o validar en las sesiones de IA Labs en enero.`
         'Asistente de consulta / conocimiento':
           'Asistente de consulta / conocimiento',
         Otro: 'Otro',
+      },
+      quickExamplesTitle: 'Ejemplos rápidos por categoría',
+      quickExamplesFor: (catLabel) => `Ejemplos para: ${catLabel}`,
+      quickExamplesDefaultHint:
+        'Elige una categoría o haz clic en un ejemplo para insertarlo en tu descripción:',
+      insertExampleAction: 'Insertar ejemplo',
+      categoryExamples: {
+        'Automatización de tareas repetitivas': [
+          {
+            label: 'Seguimiento semanal de órdenes abiertas',
+            text: 'Cada lunes dedicamos 4 horas a revisar órdenes de compra abiertas en distintos archivos para redactar recordatorios manuales a proveedores con entregas próximas. Buscamos automatizar la detección de atrasos y preparar borradores de seguimiento claros.',
+          },
+          {
+            label: 'Validación previa de solicitudes de compra',
+            text: 'Recibimos solicitudes de compra con descripciones incompletas o centros de costo erróneos, lo que genera devoluciones continuas y demoras de hasta 3 días. Queremos validar automáticamente los campos clave antes de iniciar el proceso de cotización.',
+          },
+        ],
+        'Análisis y cruce de datos': [
+          {
+            label: 'Comparativa homogénea de cotizaciones RFQ',
+            text: 'Cada semana consolidamos manualmente más de 10 cotizaciones RFQ con formatos y monedas distintas antes de comparar ofertas. Esto toma 6 horas por comprador y provoca errores en vigencias; queremos generar una tabla comparativa con alertas de desviación.',
+          },
+          {
+            label: 'Cruce de incrementos de precios y materia prima',
+            text: 'Cuando un proveedor solicita ajuste de precios debemos cruzar su histórico, contratos vigentes e índices de referencia de forma manual. Toma demasiado tiempo verificar si el incremento procede; buscamos un análisis rápido que resalte diferencias clave.',
+          },
+        ],
+        'Gestión documental / reportes': [
+          {
+            label: 'Extracción de cláusulas clave en contratos',
+            text: 'Al revisar propuestas contractuales extensas invertimos horas buscando penalizaciones, términos de pago y fechas de renovación en PDFs largos. Necesitamos resumir automáticamente los puntos críticos y señalar cláusulas fuera de estándar.',
+          },
+          {
+            label: 'Resumen ejecutivo de juntas con proveedores',
+            text: 'Después de cada comité o revisión mensual con proveedores tardamos hasta 2 días en consolidar minutas, acuerdos y pendientes en el reporte gerencial. Queremos transformar notas breves en una minuta estructurada con responsables y fechas.',
+          },
+        ],
+        'Asistente de consulta / conocimiento': [
+          {
+            label: 'Consultas sobre políticas y lineamientos internos',
+            text: 'Los compradores nuevos y áreas solicitantes hacen preguntas repetitivas sobre umbrales de autorización, políticas de compras y flujos en SAP, interrumpiendo al equipo senior. Buscamos un asistente que responda con base en los manuales vigentes.',
+          },
+          {
+            label: 'Onboarding rápido de requerimientos por categoría',
+            text: 'Para ciertas categorías técnicas es difícil identificar qué anexos y especificaciones exige cada proceso antes de lanzar un concurso. Queremos una guía interactiva que indique requisitos exactos según el tipo de compra.',
+          },
+        ],
+        Otro: [
+          {
+            label: 'Evaluación cualitativa de riesgos de suministro',
+            text: 'Monitorear noticias, incidencias de entrega y capacidad de proveedores estratégicos se hace de forma aislada y reactiva. Nos gustaría consolidar señales tempranas en un tablero claro para anticipar riesgos antes de afectar planta.',
+          },
+          {
+            label: 'Estandarización de comunicación bilingüe con proveedores',
+            text: 'Redactar comunicados técnicos o aclaraciones de especificaciones en español e inglés consume tiempo y genera malentendidos en los alcances. Queremos agilizar la redacción consistente manteniendo el contexto técnico de compras.',
+          },
+        ],
       },
       problemLabel: 'Problema de fondo a resolver',
       problemPlaceholder:
@@ -320,6 +474,10 @@ Explica qué te gustaría lograr o validar en las sesiones de IA Labs en enero.`
       categoryModalityLabel: 'Categoría y Modalidad',
       challengeTitleLabel: 'Título del reto',
       teamMembersLabel: 'Equipo',
+      copyBtn: 'Copiar comprobante',
+      copiedBtn: '¡Copiado!',
+      downloadBtn: 'Descargar (.txt)',
+      downloadFilenamePrefix: 'IA-Labs-Comprobante-',
       cooldownActive: (s) =>
         `Protección anti-duplicados activa (${s}s para nuevo envío)`,
       cooldownReady: 'Listo para registrar un nuevo reto si lo necesitas.',
@@ -330,6 +488,7 @@ Explica qué te gustaría lograr o validar en las sesiones de IA Labs en enero.`
       navAria: 'Enlaces institucionales',
       overview: 'Convocatoria',
       guide: 'Cómo plantearlo',
+      faq: 'FAQ',
       registration: 'Postulación',
       copyright: 'Procurement AI Academy · IA Labs Edición Enero',
     },
@@ -353,8 +512,10 @@ Explica qué te gustaría lograr o validar en las sesiones de IA Labs en enero.`
     nav: {
       homeAria: 'Procurement Academy IA Labs home',
       primaryNavAria: 'Primary navigation',
+      mobileNavAria: 'Mobile quick navigation',
       overview: 'Overview',
-      guide: 'Problem Guide',
+      guide: 'Guide',
+      faq: 'FAQ',
       registration: 'Registration',
       switchToLight: 'Switch to light mode',
       switchToDark: 'Switch to dark mode',
@@ -440,11 +601,50 @@ Explain what you want to achieve or validate during the January IA Labs sessions
         },
       ],
     },
+    faq: {
+      kicker: 'Frequently Asked Questions',
+      title: 'Quick answers before submitting',
+      subtitle:
+        'Key details on data confidentiality, time commitment, and participation formats.',
+      items: [
+        {
+          id: 'privacy',
+          question: 'How are my challenge details and email kept confidential?',
+          answer:
+            'Your email and problem description are encrypted directly in your browser (2048-bit RSA-OAEP + AES-256-GCM) before submission. Public database reads are blocked, and the private decryption key remains offline with the organizing team.',
+        },
+        {
+          id: 'commitment',
+          question: 'What time commitment do the January sessions require?',
+          answer:
+            'You will join guided hands-on workshops during January to scope the problem, design an AI workflow, and test a practical prototype for your team—no prior coding experience required.',
+        },
+        {
+          id: 'multiple',
+          question: 'Can I submit multiple challenges or join as a team?',
+          answer:
+            'Yes. You can submit separate cases (with a short anti-duplicate cooldown between entries) and choose the “Team” format to list colleagues from your department collaborating on the challenge.',
+        },
+        {
+          id: 'eligibility',
+          question: 'Which email domains are eligible to register?',
+          answer:
+            'Registration accepts authorized corporate or partner email addresses ending in @vw.com.mx, @proveed-vw.com.mx, or @outlook.com.',
+        },
+      ],
+    },
     form: {
       kicker: 'Registration Form',
       title: 'Submit your challenge for IA Labs · January',
       subtitle:
         'Complete the fields below with a clear description of your operational problem. All submissions are encrypted client-side and stored privately.',
+      draftRestored: 'Draft restored',
+      draftSavedNote: 'Your progress is auto-saved locally in this browser.',
+      clearDraftBtn: 'Clear draft',
+      offlineBanner:
+        'You are currently offline. You can keep drafting locally and submit once your connection is restored.',
+      offlineError:
+        'No internet connection detected right now. Please reconnect and try submitting your challenge again.',
       fullNameLabel: 'Full name',
       fullNamePlaceholder: 'e.g. Laura Hernandez Vazquez',
       fullNameHint: 'Minimum 5 characters, letters and spaces only.',
@@ -468,6 +668,63 @@ Explain what you want to achieve or validate during the January IA Labs sessions
         'Gestión documental / reportes': 'Document management & reporting',
         'Asistente de consulta / conocimiento': 'Knowledge & query assistant',
         Otro: 'Other',
+      },
+      quickExamplesTitle: 'Quick examples by category',
+      quickExamplesFor: (catLabel) => `Examples for: ${catLabel}`,
+      quickExamplesDefaultHint:
+        'Select a category or click an example below to insert it into your description:',
+      insertExampleAction: 'Use example',
+      categoryExamples: {
+        'Automatización de tareas repetitivas': [
+          {
+            label: 'Weekly follow-up on open purchase orders',
+            text: 'Every Monday we spend 4 hours checking open purchase orders across spreadsheets to draft manual supplier follow-ups for upcoming deliveries. We want to automatically flag overdue items and prepare clear reminder drafts.',
+          },
+          {
+            label: 'Pre-validation of incoming purchase requisitions',
+            text: 'We frequently receive purchase requisitions with missing specifications or invalid cost centers, causing back-and-forth delays of up to 3 days. We want an automated pre-check to validate required details before sourcing starts.',
+          },
+        ],
+        'Análisis y cruce de datos': [
+          {
+            label: 'Standardized supplier RFQ quote comparison',
+            text: 'Every week we manually consolidate over 10 supplier RFQ spreadsheets with different layouts and currencies before comparing bids. It takes 6 hours per buyer and causes pricing errors; we need an automated comparison table highlighting deviations.',
+          },
+          {
+            label: 'Cross-checking raw material price claims',
+            text: 'Whenever suppliers request price adjustments, we manually reconcile historical quotes, active contracts, and commodity indices. Verifying whether an increase is valid takes too long; we want a quick comparison highlighting key variances.',
+          },
+        ],
+        'Gestión documental / reportes': [
+          {
+            label: 'Extracting key clauses from supplier agreements',
+            text: 'Reviewing lengthy contract drafts takes hours of scanning PDFs for penalty terms, payment conditions, and renewal windows. We want to summarize critical clauses automatically and flag deviations from standard templates.',
+          },
+          {
+            label: 'Executive recaps from supplier review meetings',
+            text: 'After monthly supplier performance reviews, consolidating meeting notes, commitments, and follow-up dates into an executive report takes up to 2 days. We want to turn raw notes into a clean action-oriented summary.',
+          },
+        ],
+        'Asistente de consulta / conocimiento': [
+          {
+            label: 'Q&A on procurement policies and approval thresholds',
+            text: 'New buyers and internal stakeholders repeatedly ask about approval limits, sourcing guidelines, and SAP workflows, interrupting senior staff. We want a quick assistant grounded in our official manuals and SOPs.',
+          },
+          {
+            label: 'Guided sourcing checklist by purchasing category',
+            text: 'For specialized technical categories it is hard to remember which compliance attachments and specs are needed before launching an RFP. We want an interactive guide listing exact requirements based on the purchase type.',
+          },
+        ],
+        Otro: [
+          {
+            label: 'Early supply-risk signal monitoring',
+            text: 'Tracking supplier delivery incidents, capacity constraints, and news happens in silos and reactively. We want to bring early warning signals into a clear summary so teams can mitigate plant disruptions sooner.',
+          },
+          {
+            label: 'Bilingual technical supplier communication',
+            text: 'Drafting clear technical clarifications and scope changes in both Spanish and English takes considerable time and risks misunderstandings. We want faster, consistent drafting tailored to procurement terminology.',
+          },
+        ],
       },
       problemLabel: 'Underlying problem to solve',
       problemPlaceholder:
@@ -510,6 +767,10 @@ Explain what you want to achieve or validate during the January IA Labs sessions
       categoryModalityLabel: 'Category & Format',
       challengeTitleLabel: 'Challenge title',
       teamMembersLabel: 'Team members',
+      copyBtn: 'Copy receipt',
+      copiedBtn: 'Copied!',
+      downloadBtn: 'Download (.txt)',
+      downloadFilenamePrefix: 'IA-Labs-Receipt-',
       cooldownActive: (s) =>
         `Duplicate protection active (${s}s until next submission)`,
       cooldownReady: 'Ready to submit another challenge if needed.',
@@ -520,6 +781,7 @@ Explain what you want to achieve or validate during the January IA Labs sessions
       navAria: 'Institutional links',
       overview: 'Overview',
       guide: 'Problem Guide',
+      faq: 'FAQ',
       registration: 'Registration',
       copyright: 'Procurement AI Academy · IA Labs January Edition',
     },

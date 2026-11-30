@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { DotGridBackground } from './components/DotGridBackground';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProblemGuideSection } from './components/ProblemGuideSection';
 import { RegistrationForm } from './components/RegistrationForm';
 import { SplashScreen } from './components/SplashScreen';
-import { testConnection } from './firebase-config';
 import {
   LANG_STORAGE_KEY,
   TRANSLATIONS,
@@ -60,10 +60,6 @@ export default function App() {
       // Ignore storage errors in restricted environments
     }
   }, [lang]);
-
-  useEffect(() => {
-    void testConnection();
-  }, []);
 
   // Staggered scroll-reveal via IntersectionObserver
   useEffect(() => {
@@ -132,6 +128,7 @@ export default function App() {
               lang={lang}
               onApplyTemplate={handleApplyTemplate}
             />
+            <FaqSection lang={lang} />
             <RegistrationForm
               theme={theme}
               lang={lang}
