@@ -13,6 +13,11 @@
   --shadow-dark: rgba(0, 39, 51, 0.09);
   --shadow-dark-deep: rgba(0, 39, 51, 0.14);
   --shadow-light: rgba(255, 255, 255, 0.92);
+
+  /* Tactile spring motion tokens */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-gentle: cubic-bezier(0.28, 1.32, 0.58, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.dark {
@@ -36,7 +41,7 @@ html.dark {
     background-color: var(--surface-canvas);
     color: var(--surface-text);
     overflow-x: hidden;
-    transition: background-color 200ms ease, color 200ms ease;
+    transition: background-color 220ms var(--ease-soft), color 220ms var(--ease-soft);
   }
 
   h1,
@@ -110,6 +115,31 @@ html.dark .neo-surface-sm {
     -4px -4px 12px rgba(20, 74, 92, 0.18);
 }
 
+.neo-card-interactive {
+  transition:
+    transform 280ms var(--ease-spring-gentle),
+    box-shadow 260ms var(--ease-soft),
+    border-color 200ms var(--ease-soft);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .neo-card-interactive:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: rgba(0, 140, 130, 0.24);
+    box-shadow:
+      16px 18px 34px rgba(0, 39, 51, 0.12),
+      -12px -12px 28px rgba(255, 255, 255, 0.96);
+  }
+
+  html.dark .neo-card-interactive:hover {
+    border-color: rgba(0, 196, 180, 0.3);
+    box-shadow:
+      16px 18px 36px rgba(1, 10, 14, 0.78),
+      -10px -10px 24px rgba(22, 86, 106, 0.26);
+  }
+}
+
 .neo-inset {
   background-color: #e9f1f1;
   border: 1px solid rgba(0, 39, 51, 0.06);
@@ -117,9 +147,9 @@ html.dark .neo-surface-sm {
     inset 4px 4px 10px rgba(0, 39, 51, 0.085),
     inset -4px -4px 10px rgba(255, 255, 255, 0.95);
   transition:
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 220ms var(--ease-soft),
+    border-color 220ms var(--ease-soft),
+    background-color 220ms var(--ease-soft);
 }
 
 html.dark .neo-inset {
@@ -197,7 +227,7 @@ html.dark .neo-navy-panel {
 }
 
 /* ==========================================================================
-   Tactile Buttons & Micro-interactions
+   Tactile Spring Buttons, Pills & Micro-interactions
    ========================================================================== */
 
 .btn-lime {
@@ -210,23 +240,25 @@ html.dark .neo-navy-panel {
     0 8px 20px -4px rgba(0, 39, 51, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
   transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 160ms ease;
+    transform 240ms var(--ease-spring),
+    box-shadow 220ms var(--ease-soft),
+    background-color 160ms var(--ease-soft);
+  will-change: transform;
 }
 
 .btn-lime:hover:not(:disabled) {
   background-color: #cbff24;
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.025);
   box-shadow:
-    0 12px 24px -4px rgba(0, 39, 51, 0.28),
-    0 0 0 3px rgba(194, 254, 6, 0.35);
+    0 12px 26px -4px rgba(0, 39, 51, 0.3),
+    0 0 0 3px rgba(194, 254, 6, 0.36);
 }
 
 .btn-lime:active:not(:disabled) {
-  transform: translateY(1px) scale(0.99);
+  transform: translateY(1px) scale(0.965);
+  transition-duration: 105ms;
   box-shadow:
-    inset 2px 2px 6px rgba(0, 39, 51, 0.18),
+    inset 2px 2px 6px rgba(0, 39, 51, 0.2),
     0 4px 10px -2px rgba(0, 39, 51, 0.18);
 }
 
@@ -245,10 +277,12 @@ html.dark .neo-navy-panel {
     6px 6px 14px var(--shadow-dark),
     -6px -6px 14px var(--shadow-light);
   transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 150ms ease,
-    background-color 150ms ease;
+    transform 240ms var(--ease-spring),
+    box-shadow 220ms var(--ease-soft),
+    color 160ms var(--ease-soft),
+    background-color 160ms var(--ease-soft),
+    border-color 160ms var(--ease-soft);
+  will-change: transform;
 }
 
 html.dark .btn-neo {
@@ -262,15 +296,31 @@ html.dark .btn-neo {
 
 .btn-neo:hover:not(:disabled) {
   color: var(--academy-teal);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow:
+    8px 10px 18px var(--shadow-dark-deep),
+    -6px -6px 16px var(--shadow-light);
 }
 
 html.dark .btn-neo:hover:not(:disabled) {
   color: #C2FE06;
   border-color: rgba(194, 254, 6, 0.35);
+  box-shadow:
+    8px 10px 18px rgba(1, 10, 14, 0.72),
+    -4px -4px 12px rgba(22, 82, 102, 0.24);
 }
 
-.btn-neo:active:not(:disabled),
+.btn-neo:active:not(:disabled) {
+  background-color: #e9f1f1;
+  color: var(--academy-teal);
+  border-color: rgba(0, 140, 130, 0.45);
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 39, 51, 0.1),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.94);
+  transform: translateY(1px) scale(0.965);
+  transition-duration: 105ms;
+}
+
 .btn-neo-active {
   background-color: #e9f1f1;
   color: var(--academy-teal);
@@ -278,7 +328,19 @@ html.dark .btn-neo:hover:not(:disabled) {
   box-shadow:
     inset 4px 4px 10px rgba(0, 39, 51, 0.09),
     inset -4px -4px 10px rgba(255, 255, 255, 0.94);
-  transform: translateY(0);
+  transition:
+    transform 240ms var(--ease-spring),
+    box-shadow 220ms var(--ease-soft),
+    border-color 180ms var(--ease-soft);
+}
+
+.btn-neo-active:hover:not(:disabled) {
+  transform: scale(1.015);
+}
+
+.btn-neo-active:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 105ms;
 }
 
 html.dark .btn-neo:active:not(:disabled),
@@ -289,7 +351,24 @@ html.dark .btn-neo-active {
   box-shadow:
     inset 4px 4px 10px rgba(1, 8, 12, 0.78),
     inset -3px -3px 8px rgba(24, 84, 104, 0.16);
-  transform: translateY(0);
+}
+
+.btn-spring-pill {
+  transition:
+    transform 220ms var(--ease-spring),
+    background-color 180ms var(--ease-soft),
+    color 160ms var(--ease-soft),
+    box-shadow 200ms var(--ease-soft);
+  will-change: transform;
+}
+
+.btn-spring-pill:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.btn-spring-pill:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: 100ms;
 }
 
 .btn-ripple-wave {
@@ -298,7 +377,7 @@ html.dark .btn-neo-active {
   pointer-events: none;
   background-color: rgba(0, 39, 51, 0.16);
   transform: scale(0);
-  animation: ripple-expand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ripple-expand 520ms var(--ease-soft) forwards;
 }
 
 html.dark .btn-neo .btn-ripple-wave {
@@ -312,18 +391,106 @@ html.dark .btn-neo .btn-ripple-wave {
   }
 }
 
+/* ==========================================================================
+   FAQ Accordion, Banners, Checkboxes & Reveal Settle Animations
+   ========================================================================== */
+
+.faq-trigger-btn {
+  transition:
+    background-color 180ms var(--ease-soft),
+    scale 140ms var(--ease-spring);
+}
+
+.faq-trigger-btn:active {
+  scale: 0.992;
+}
+
+.faq-chevron-pill {
+  transition:
+    rotate 340ms var(--ease-spring),
+    scale 240ms var(--ease-spring),
+    transform 340ms var(--ease-spring),
+    color 180ms var(--ease-soft),
+    background-color 180ms var(--ease-soft);
+}
+
+.faq-panel-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-soft),
+    opacity 240ms var(--ease-soft);
+}
+
+.faq-panel-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.banner-enter,
+.receipt-enter {
+  animation: spring-settle-in 380ms var(--ease-spring-gentle) both;
+}
+
+.status-icon-pop {
+  animation: spring-icon-pop 320ms var(--ease-spring) both;
+}
+
+.spring-checkbox {
+  transition: transform 220ms var(--ease-spring);
+}
+
+.spring-checkbox:active {
+  transform: scale(0.9);
+}
+
+.spring-checkbox:checked {
+  animation: spring-icon-pop 280ms var(--ease-spring);
+}
+
+@keyframes spring-settle-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spring-icon-pop {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.76);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* Scroll reveal (compositor-only, zero-latency above the fold) */
 .reveal-item {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(16px) scale(0.985);
   transition:
-    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 500ms var(--ease-soft),
+    transform 560ms var(--ease-spring-gentle);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Global accessible focus ring */
@@ -347,9 +514,21 @@ html.dark :focus-visible {
   }
   .btn-lime,
   .btn-neo,
+  .btn-neo-active,
+  .btn-spring-pill,
+  .neo-card-interactive,
   .neo-inset,
-  .btn-ripple-wave {
-    transition: none;
-    animation: none;
+  .faq-trigger-btn,
+  .faq-chevron-pill,
+  .faq-panel-grid,
+  .spring-checkbox,
+  .btn-ripple-wave,
+  .banner-enter,
+  .receipt-enter,
+  .status-icon-pop {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    scale: none !important;
   }
 }

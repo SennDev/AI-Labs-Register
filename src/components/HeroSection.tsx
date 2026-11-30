@@ -75,7 +75,7 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
 
               <a
                 href="#guia"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium text-white/90 hover:text-[#C2FE06] transition-colors min-h-[44px]"
+                className="btn-spring-pill inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-medium text-white/90 hover:text-[#C2FE06] min-h-[44px]"
               >
                 {t.ctaSecondary}
                 <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
           </div>
 
           {/* Neomorphic companion summary panel */}
-          <aside className="lg:col-span-4 neo-surface rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <aside className="lg:col-span-4 neo-surface neo-card-interactive rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <div className="neo-surface-sm w-16 h-16 rounded-2xl p-2 flex items-center justify-center shrink-0">

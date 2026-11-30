@@ -51,7 +51,7 @@ export function FaqSection({ lang }: FaqSectionProps) {
               <div
                 key={item.id}
                 style={{ transitionDelay: `${idx * 60}ms` }}
-                className="neo-surface rounded-2xl overflow-hidden reveal-item transition-colors"
+                className="neo-surface neo-card-interactive rounded-2xl overflow-hidden reveal-item"
               >
                 <h3>
                   <button
@@ -61,14 +61,14 @@ export function FaqSection({ lang }: FaqSectionProps) {
                     aria-controls={panelId}
                     data-testid={`faq-toggle-${item.id}`}
                     onClick={() => toggleItem(item.id)}
-                    className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer min-h-[52px] hover:bg-white/30 dark:hover:bg-white/5 transition-colors"
+                    className="group faq-trigger-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer min-h-[52px] hover:bg-white/30 dark:hover:bg-white/5"
                   >
                     <span className="font-display text-sm sm:text-base font-bold text-[#002733] dark:text-white leading-snug">
                       {item.question}
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`neo-inset w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      className={`neo-inset faq-chevron-pill w-8 h-8 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 ${
                         isOpen
                           ? 'rotate-180 text-[#008C82] dark:text-[#C2FE06]'
                           : 'text-[#002733]/70 dark:text-[#CBE0E0]'
@@ -79,16 +79,24 @@ export function FaqSection({ lang }: FaqSectionProps) {
                   </button>
                 </h3>
 
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-5 sm:px-6 pb-5 pt-1 text-sm text-[#002733]/80 dark:text-[#D5E6E6] leading-relaxed border-t border-[#002733]/8 dark:border-white/10"
-                  >
-                    {item.answer}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  data-open={isOpen ? 'true' : 'false'}
+                  className="faq-panel-grid"
+                >
+                  <div className="faq-panel-inner">
+                    <div
+                      className={`px-5 sm:px-6 pb-5 pt-1 text-sm text-[#002733]/80 dark:text-[#D5E6E6] leading-relaxed border-t border-[#002733]/8 dark:border-white/10 ${
+                        isOpen ? 'visible' : 'invisible'
+                      }`}
+                    >
+                      {item.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

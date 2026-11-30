@@ -83,7 +83,7 @@ export function ProblemGuideSection({
               <article
                 key={card.step}
                 style={{ transitionDelay: `${index * 80}ms` }}
-                className="neo-surface rounded-3xl p-7 flex flex-col justify-between reveal-item"
+                className="neo-surface neo-card-interactive rounded-3xl p-7 flex flex-col justify-between reveal-item"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-5">

@@ -555,12 +555,12 @@ export function RegistrationForm({
           <div
             role="status"
             aria-live="polite"
-            className="neo-surface-elevated rounded-3xl p-7 sm:p-11"
+            className="neo-surface-elevated receipt-enter rounded-3xl p-7 sm:p-11"
             data-testid="registration-success"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#002733]/10 dark:border-white/10">
               <div className="flex items-center gap-4">
-                <div className="neo-inset w-14 h-14 rounded-2xl flex items-center justify-center text-[#008C82] dark:text-[#2DD4BF] shrink-0">
+                <div className="neo-inset status-icon-pop w-14 h-14 rounded-2xl flex items-center justify-center text-[#008C82] dark:text-[#2DD4BF] shrink-0">
                   <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <div>
@@ -669,7 +669,7 @@ export function RegistrationForm({
               >
                 {copiedReceipt ? (
                   <Check
-                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06]"
+                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06] status-icon-pop"
                     aria-hidden="true"
                   />
                 ) : (
@@ -752,11 +752,11 @@ export function RegistrationForm({
             {(draftRestored || hasDraftContent) && (
               <div
                 data-testid="draft-status-bar"
-                className="mt-5 neo-inset rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="mt-5 neo-inset banner-enter rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-2 text-[#002733]/85 dark:text-[#E6F2F2]">
                   <CheckCircle2
-                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06] shrink-0"
+                    className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06] shrink-0 status-icon-pop"
                     aria-hidden="true"
                   />
                   <span className="font-semibold">
@@ -784,9 +784,9 @@ export function RegistrationForm({
               <div
                 role="status"
                 data-testid="offline-banner"
-                className="mt-4 rounded-2xl bg-[#fef2f2] dark:bg-[#2A1216] border border-[#b42318]/25 dark:border-[#F97066]/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#b42318] dark:text-[#FDA29B]"
+                className="mt-4 banner-enter rounded-2xl bg-[#fef2f2] dark:bg-[#2A1216] border border-[#b42318]/25 dark:border-[#F97066]/40 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#b42318] dark:text-[#FDA29B]"
               >
-                <WifiOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <WifiOff className="w-4 h-4 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                 <span>{tForm.offlineBanner}</span>
               </div>
             )}
@@ -833,7 +833,7 @@ export function RegistrationForm({
                   />
                   {isFieldValid('fullName') && (
                     <Check
-                      className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none status-icon-pop"
                       aria-hidden="true"
                     />
                   )}
@@ -842,9 +842,9 @@ export function RegistrationForm({
                   <p
                     id={`${formId}-fullName-error`}
                     role="alert"
-                    className="mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
+                    className="banner-enter mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
                   >
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                     <span>{errors.fullName}</span>
                   </p>
                 ) : (
@@ -886,7 +886,7 @@ export function RegistrationForm({
                   />
                   {isFieldValid('email') && (
                     <Check
-                      className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none status-icon-pop"
                       aria-hidden="true"
                     />
                   )}
@@ -895,9 +895,9 @@ export function RegistrationForm({
                   <p
                     id={`${formId}-email-help`}
                     role="alert"
-                    className="mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
+                    className="banner-enter mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
                   >
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                     <span>{errors.email}</span>
                   </p>
                 ) : (
@@ -1050,7 +1050,7 @@ export function RegistrationForm({
                 />
                 {isFieldValid('challengeTitle') && (
                   <Check
-                    className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-[#008C82] dark:text-[#2DD4BF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none status-icon-pop"
                     aria-hidden="true"
                   />
                 )}
@@ -1059,9 +1059,9 @@ export function RegistrationForm({
                 <p
                   id={`${formId}-challengeTitle-help`}
                   role="alert"
-                  className="mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
+                  className="banner-enter mt-2 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
                 >
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                   <span>{errors.challengeTitle}</span>
                 </p>
               ) : (
@@ -1360,7 +1360,7 @@ export function RegistrationForm({
                       ? `${formId}-commitment-error`
                       : undefined
                   }
-                  className="mt-0.5 w-5 h-5 rounded accent-[#008C82] cursor-pointer shrink-0"
+                  className="spring-checkbox mt-0.5 w-5 h-5 rounded accent-[#008C82] cursor-pointer shrink-0"
                 />
                 <span className="text-sm text-[#002733] dark:text-[#E6F2F2] leading-relaxed">
                   <strong className="font-semibold text-[#002733] dark:text-white">
@@ -1378,9 +1378,9 @@ export function RegistrationForm({
                 <p
                   id={`${formId}-commitment-error`}
                   role="alert"
-                  className="mt-2.5 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
+                  className="banner-enter mt-2.5 flex items-start gap-1.5 text-xs font-medium text-[#b42318] dark:text-[#FDA29B]"
                 >
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                   <span>{errors.commitmentAccepted}</span>
                 </p>
               )}
@@ -1390,9 +1390,9 @@ export function RegistrationForm({
             {submitErrorMessage && (
               <div
                 role="alert"
-                className="rounded-2xl bg-[#fef2f2] dark:bg-[#2A1216] border border-[#b42318]/25 dark:border-[#F97066]/40 p-4 flex items-start gap-3 text-sm text-[#b42318] dark:text-[#FDA29B]"
+                className="banner-enter rounded-2xl bg-[#fef2f2] dark:bg-[#2A1216] border border-[#b42318]/25 dark:border-[#F97066]/40 p-4 flex items-start gap-3 text-sm text-[#b42318] dark:text-[#FDA29B]"
               >
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 status-icon-pop" aria-hidden="true" />
                 <span>{submitErrorMessage}</span>
               </div>
             )}

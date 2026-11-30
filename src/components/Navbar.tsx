@@ -121,7 +121,7 @@ export function Navbar({
                   onClick={() => onChangeLang(code)}
                   aria-pressed={active}
                   data-testid={`lang-btn-${code}`}
-                  className={`px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide transition-all cursor-pointer whitespace-nowrap min-h-[30px] ${
+                  className={`btn-spring-pill px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap min-h-[30px] ${
                     active
                       ? 'bg-[#008C82] text-white dark:bg-[#C2FE06] dark:text-[#002733] shadow-sm'
                       : 'text-[#002733]/70 dark:text-[#CBE0E0] hover:text-[#002733] dark:hover:text-white'
@@ -180,25 +180,25 @@ export function Navbar({
       >
         <a
           href="#inicio"
-          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.overview}
         </a>
         <a
           href="#guia"
-          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.guide}
         </a>
         <a
           href="#faq"
-          className="px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.faq}
         </a>
         <a
           href="#registro"
-          className="px-2 py-1.5 rounded-lg text-[#008C82] dark:text-[#C2FE06] font-bold hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg text-[#008C82] dark:text-[#C2FE06] font-bold hover:opacity-85 whitespace-nowrap shrink-0"
         >
           {t.registration}
         </a>
