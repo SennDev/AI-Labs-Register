@@ -1,11 +1,11 @@
 import type { ChallengeCategory, ParticipationModality } from './validation';
 
-export type Language = 'es' | 'en';
+export type Language = 'es' | 'en' | 'de';
 
 export const LANG_STORAGE_KEY = 'ia_labs_lang';
 
 /**
- * Resolve initial UI language giving priority to ?lang=es|en URL parameter,
+ * Resolve initial UI language giving priority to ?lang=es|en|de URL parameter,
  * then persisted localStorage preference, defaulting to 'es'.
  */
 export function resolveInitialLanguage(
@@ -15,14 +15,14 @@ export function resolveInitialLanguage(
   try {
     const params = new URLSearchParams(search);
     const paramLang = params.get('lang')?.trim().toLowerCase();
-    if (paramLang === 'es' || paramLang === 'en') {
+    if (paramLang === 'es' || paramLang === 'en' || paramLang === 'de') {
       return paramLang;
     }
   } catch {
     // Ignore malformed query strings
   }
 
-  if (storedLang === 'es' || storedLang === 'en') {
+  if (storedLang === 'es' || storedLang === 'en' || storedLang === 'de') {
     return storedLang;
   }
 
@@ -790,6 +790,307 @@ Explain what you want to achieve or validate during the January IA Labs sessions
       description:
         'A temporary interruption occurred while rendering the application. You can try reloading the current view.',
       retryBtn: 'Try again',
+    },
+  },
+  de: {
+    meta: {
+      pageTitle: 'IA Labs · Ausgabe Januar — Procurement Academy',
+    },
+    splash: {
+      badgeAlt: 'Abzeichen der Procurement Academy IA Labs',
+      kicker: 'Procurement Academy',
+      title: 'IA Labs · Ausgabe Januar',
+      status: 'Anmeldeportal wird vorbereitet...',
+    },
+    nav: {
+      homeAria: 'Startseite von Procurement Academy IA Labs',
+      primaryNavAria: 'Hauptnavigation',
+      mobileNavAria: 'Mobile Schnellnavigation',
+      overview: 'Überblick',
+      guide: 'Leitfaden',
+      faq: 'FAQ',
+      registration: 'Anmeldung',
+      switchToLight: 'Zum hellen Modus wechseln',
+      switchToDark: 'Zum dunklen Modus wechseln',
+      lightLabel: 'Hell',
+      darkLabel: 'Dunkel',
+      langGroupAria: 'Sprache auswählen',
+      cta: 'Idee einreichen',
+    },
+    hero: {
+      edition: 'Ausgabe Januar',
+      title:
+        'Reichen Sie ein reales Einkaufsproblem ein und entwickeln Sie dessen KI-Prototyp.',
+      descPart1: 'In den praxisorientierten Sessions von ',
+      descLabs: 'IA Labs · Januar',
+      descPart2: ' der ',
+      descAcademy: 'Procurement Academy',
+      descPart3:
+        ' arbeiten wir direkt an konkreten operativen Engpässen aus Ihrem Arbeitsalltag, um funktionale Prototypen mit Künstlicher Intelligenz zu entwerfen und zu validieren.',
+      ctaPrimary: 'Challenge einreichen',
+      ctaSecondary: 'So formulieren Sie das Problem',
+      openCall: 'Offene Ausschreibung',
+      labTitle: 'IA Labs · Januar',
+      highlights: [
+        {
+          title: 'Praxissessions im Januar',
+          description:
+            'Begleitetes Coaching vom operativen Engpass bis zum funktionsfähigen Prototyp.',
+        },
+        {
+          title: 'Einzeln oder im Team',
+          description:
+            'Reichen Sie eine eigene Initiative ein oder arbeiten Sie mit Kolleginnen und Kollegen Ihres Bereichs zusammen.',
+        },
+        {
+          title: 'Keine Programmierkenntnisse nötig',
+          description:
+            'Entscheidend ist eine klare Beschreibung des Geschäftsproblems und seiner Wirkung.',
+        },
+      ],
+      domainsPrefix: 'Registrierung freigeschaltet für Adressen mit ',
+      domainsAnd: ' und ',
+      domainsSuffix: '.',
+    },
+    guide: {
+      kicker: 'Leitfaden zur Einreichung',
+      title: 'Wie beschreiben Sie das zugrunde liegende Problem?',
+      subtitlePart1: 'Die stärksten ',
+      subtitleLabs: 'IA Labs',
+      subtitlePart2:
+        '-Fälle beginnen mit einem klar definierten operativen Engpass – nicht mit einem bestimmten Tool. Strukturieren Sie Ihren Vorschlag anhand dieser drei Punkte:',
+      useTemplateBtn: 'Vorlage im Formular nutzen',
+      templateText: `1. Aktueller Prozess oder Engpass:
+Beschreiben Sie Schritt für Schritt, welche Aufgabe oder Übergabe heute Verzögerungen oder manuelle Nacharbeit verursacht.
+
+2. Auswirkung auf Zeit, Qualität oder Betrieb:
+Geben Sie an, wie viele Stunden anfallen, wie häufig das Problem auftritt und welche Fehler oder Risiken entstehen.
+
+3. Erwartetes Ergebnis:
+Erklären Sie, was Sie in den Januar-Sessions der IA Labs konkret erreichen oder validieren möchten.`,
+      cards: [
+        {
+          step: '01.',
+          title: 'Aktueller Prozess oder Engpass',
+          description:
+            'Beschreiben Sie, welche wiederkehrende Tätigkeit, manuelle Datenerfassung oder Freigabeverzögerung Ihren Arbeitsalltag bremst.',
+          example:
+            'Beispiel: „Jeden Montag führen wir manuell 12 RFQ-Tabellen mit unterschiedlichen Lieferantenformaten zusammen, bevor wir Preise vergleichen können.“',
+        },
+        {
+          step: '02.',
+          title: 'Auswirkung auf Zeit, Qualität oder Betrieb',
+          description:
+            'Quantifizieren oder erläutern Sie den operativen Aufwand: investierte Stunden, Korrekturschleifen oder verspätete Lieferantenantworten.',
+          example:
+            'Beispiel: „Dies kostet pro Einkäufer 6 Stunden pro Woche und führt zu übersehenen Preisbindungsfristen oder Lieferbedingungen.“',
+        },
+        {
+          step: '03.',
+          title: 'Erwartetes Ergebnis mit KI',
+          description:
+            'Definieren Sie das konkrete Ergebnis oder die Verbesserung, die Sie im Januar validieren möchten – ohne sich um die Technik zu kümmern.',
+          example:
+            'Beispiel: „Ein Prototyp, der eingehende Angebote ausliest und automatisch eine Vergleichsmatrix mit Abweichungshinweisen erstellt.“',
+        },
+      ],
+    },
+    faq: {
+      kicker: 'Häufig gestellte Fragen',
+      title: 'Kurze Antworten vor der Einreichung',
+      subtitle:
+        'Wichtige Hinweise zu Vertraulichkeit, Zeitaufwand und Teilnahmeformaten.',
+      items: [
+        {
+          id: 'privacy',
+          question:
+            'Wie bleiben meine Falldetails und meine E-Mail-Adresse vertraulich?',
+          answer:
+            'Ihre E-Mail-Adresse und Problembeschreibung werden direkt in Ihrem Browser verschlüsselt (2048-Bit RSA-OAEP + AES-256-GCM), bevor sie übermittelt werden. Öffentliche Datenbank-Lesezugriffe sind gesperrt und der private Entschlüsselungsschlüssel verbleibt offline beim Organisationsteam.',
+        },
+        {
+          id: 'commitment',
+          question: 'Welchen Zeitaufwand erfordern die Sessions im Januar?',
+          answer:
+            'Im Januar finden begleitete Praxis-Workshops statt, um die Challenge einzugrenzen, einen KI-gestützten Ablauf zu entwerfen und einen praxistauglichen Prototyp für Ihren Bereich zu testen – Programmierkenntnisse sind nicht erforderlich.',
+        },
+        {
+          id: 'multiple',
+          question:
+            'Kann ich mehrere Challenges einreichen oder als Team teilnehmen?',
+          answer:
+            'Ja. Sie können separate Fälle einreichen (mit einer kurzen Sicherheits-Wartezeit zwischen zwei Sendungen) und die Option „Im Team“ wählen, um Kolleginnen und Kollegen aus Ihrer Abteilung anzugeben.',
+        },
+        {
+          id: 'eligibility',
+          question: 'Welche E-Mail-Domains sind für die Anmeldung zugelassen?',
+          answer:
+            'Die Anmeldung akzeptiert ausschließlich autorisierte geschäftliche oder Partner-Adressen mit den Endungen @vw.com.mx, @proveed-vw.com.mx oder @outlook.com.',
+        },
+      ],
+    },
+    form: {
+      kicker: 'Anmeldeformular',
+      title: 'Reichen Sie Ihre Challenge für IA Labs · Januar ein',
+      subtitle:
+        'Beschreiben Sie in den folgenden Feldern Ihr operatives Problem möglichst klar. Alle Einreichungen werden clientseitig verschlüsselt und privat gespeichert.',
+      draftRestored: 'Entwurf wiederhergestellt',
+      draftSavedNote:
+        'Ihr Fortschritt wird automatisch lokal in diesem Browser gespeichert.',
+      clearDraftBtn: 'Entwurf löschen',
+      offlineBanner:
+        'Sie sind derzeit offline. Sie können Ihren Entwurf lokal weiter bearbeiten und absenden, sobald die Verbindung wiederhergestellt ist.',
+      offlineError:
+        'Derzeit besteht keine Internetverbindung. Bitte verbinden Sie sich erneut und senden Sie Ihre Challenge noch einmal ab.',
+      fullNameLabel: 'Vollständiger Name',
+      fullNamePlaceholder: 'z. B. Laura Hernández Vázquez',
+      fullNameHint: 'Mindestens 5 Zeichen, nur Buchstaben und Leerzeichen.',
+      emailLabel: 'Autorisierte E-Mail-Adresse',
+      emailPlaceholder: 'vorname.nachname@vw.com.mx',
+      emailHint:
+        'Akzeptiert nur @vw.com.mx, @proveed-vw.com.mx oder @outlook.com.',
+      deptLabel: 'Abteilung / Bereich',
+      deptPlaceholder: 'Bereich auswählen...',
+      deptDetailLabel: 'Unterbereich oder Teamzelle (optional)',
+      deptDetailOtherLabel: 'Abteilung oder Bereich angeben',
+      deptDetailPlaceholder: 'z. B. Powertrain / Werk CapEx',
+      deptDetailOtherPlaceholder: 'Name Ihrer Abteilung oder Einheit',
+      titleLabel: 'Titel der Challenge',
+      titlePlaceholder:
+        'z. B. Automatischer Vergleich von Lieferanten-RFQ-Angeboten',
+      titleHint: 'Klare Zusammenfassung zwischen 10 und 100 Zeichen.',
+      categoryLabel: 'Kategorie der Challenge',
+      categories: {
+        'Automatización de tareas repetitivas':
+          'Automatisierung wiederkehrender Aufgaben',
+        'Análisis y cruce de datos': 'Datenanalyse & Datenabgleich',
+        'Gestión documental / reportes': 'Dokumentenmanagement & Reporting',
+        'Asistente de consulta / conocimiento':
+          'Wissens- & Auskunftsassistent',
+        Otro: 'Sonstiges',
+      },
+      quickExamplesTitle: 'Schnellbeispiele nach Kategorie',
+      quickExamplesFor: (catLabel) => `Beispiele für: ${catLabel}`,
+      quickExamplesDefaultHint:
+        'Wählen Sie eine Kategorie oder klicken Sie auf ein Beispiel, um es in Ihre Beschreibung einzufügen:',
+      insertExampleAction: 'Beispiel übernehmen',
+      categoryExamples: {
+        'Automatización de tareas repetitivas': [
+          {
+            label: 'Wöchentliche Nachverfolgung offener Bestellungen',
+            text: 'Jeden Montag verbringen wir 4 Stunden damit, offene Bestellungen in mehreren Tabellen zu prüfen und manuelle Lieferanten-Erinnerungen für anstehende Lieferungen zu verfassen. Wir möchten Verspätungen automatisch erkennen und klare Nachfassentwürfe vorbereiten.',
+          },
+          {
+            label: 'Vorprüfung eingehender Bestellanforderungen',
+            text: 'Wir erhalten häufig Bestellanforderungen mit fehlenden Spezifikationen oder ungültigen Kostenstellen, was Rückfragen und Verzögerungen von bis zu 3 Tagen verursacht. Wir möchten eine automatische Vorprüfung der Pflichtangaben vor dem Ausschreibungsstart.',
+          },
+        ],
+        'Análisis y cruce de datos': [
+          {
+            label: 'Standardisierter Vergleich von RFQ-Angeboten',
+            text: 'Jede Woche führen wir manuell über 10 RFQ-Tabellen von Lieferanten mit unterschiedlichen Layouts und Währungen zusammen, bevor wir Angebote vergleichen können. Das dauert 6 Stunden pro Einkäufer und verursacht Preisfehler; wir benötigen eine automatische Vergleichstabelle mit Abweichungswarnungen.',
+          },
+          {
+            label: 'Abgleich von Rohstoffpreiserhöhungen',
+            text: 'Wenn Lieferanten Preisanpassungen fordern, gleichen wir historische Angebote, laufende Verträge und Rohstoffindizes manuell ab. Die Prüfung dauert zu lange; wir wünschen uns eine schnelle Auswertung, die zentrale Abweichungen sofort hervorhebt.',
+          },
+        ],
+        'Gestión documental / reportes': [
+          {
+            label: 'Extraktion wichtiger Klauseln aus Lieferantenverträgen',
+            text: 'Die Prüfung umfangreicher Vertragsentwürfe kostet Stunden beim Durchsuchen langer PDFs nach Vertragsstrafen, Zahlungszielen und Verlängerungsfristen. Wir möchten kritische Klauseln automatisch zusammenfassen und Abweichungen vom Standard markieren.',
+          },
+          {
+            label: 'Management-Zusammenfassung von Lieferantengesprächen',
+            text: 'Nach monatlichen Lieferanten-Reviews dauert das Konsolidieren von Gesprächsnotizen, Vereinbarungen und Terminen für den Management-Bericht bis zu 2 Tage. Wir möchten kurze Notizen automatisch in strukturierte Protokolle mit Verantwortlichen umwandeln.',
+          },
+        ],
+        'Asistente de consulta / conocimiento': [
+          {
+            label: 'Fragen zu Einkaufsrichtlinien & Freigabegrenzen',
+            text: 'Neue Einkäufer und Fachabteilungen stellen wiederholt Fragen zu Genehmigungsgrenzen, Beschaffungsrichtlinien und SAP-Abläufen und unterbrechen damit erfahrene Kollegen. Wir möchten einen Assistenten auf Basis unserer gültigen Handbücher und SOPs.',
+          },
+          {
+            label: 'Geführte Checkliste nach Einkaufskategorie',
+            text: 'Bei spezialisierten technischen Kategorien ist schwer im Blick zu behalten, welche Compliance-Anlagen und Spezifikationen vor einer Ausschreibung nötig sind. Wir möchten einen interaktiven Leitfaden, der je Einkaufsart exakt die Anforderungen auflistet.',
+          },
+        ],
+        Otro: [
+          {
+            label: 'Früherkennung qualitativer Lieferkettenrisiken',
+            text: 'Das Verfolgen von Liefervorfällen, Kapazitätsengpässen und Nachrichten erfolgt bislang isoliert und reaktiv. Wir möchten Frühwarnsignale gebündelt zusammenfassen, damit Teams Werksstörungen rechtzeitig abwenden können.',
+          },
+          {
+            label: 'Mehrsprachige technische Lieferantenkommunikation',
+            text: 'Das Verfassen präziser technischer Rückfragen und Leistungsänderungen auf Spanisch, Englisch und Deutsch kostet viel Zeit und birgt Missverständnisse. Wir möchten eine schnellere, konsistente Formulierung im passenden Einkaufskontext.',
+          },
+        ],
+      },
+      problemLabel: 'Zu lösendes Kernproblem',
+      problemPlaceholder:
+        'Beschreiben Sie den aktuellen Ablauf, den Engpass, den Aufwand in Stunden oder Qualität und welches Ergebnis Sie mit KI validieren möchten...',
+      charsUnit: 'Zeichen',
+      minReached: 'Mindestlänge erreicht (80+ Zeichen)',
+      minRequired: (min) => `Mindestens erforderlich: ${min} Zeichen`,
+      modalityLabel: 'Teilnahmeformat',
+      modalities: {
+        Individual: 'Einzeln',
+        'En equipo': 'Im Team',
+      },
+      teammatesLabel: 'Teammitglieder (optional)',
+      teammatesPlaceholder: 'z. B. Ana López, Roberto Díaz',
+      teammatesHint:
+        'Geben Sie bis zu 300 Zeichen mit den Namen Ihres Teams an.',
+      commitmentBold1: 'Ich bestätige meine verbindliche Teilnahme',
+      commitmentMid: ' an den Praxissessions der ',
+      commitmentBold2: 'IA Labs · Januar',
+      commitmentEnd:
+        ' der Procurement Academy, um diese Challenge auszuarbeiten und zu validieren.',
+      privacyNote:
+        'Beim Absenden wird Ihr Beitrag direkt im Browser verschlüsselt und mit Domain-Prüfung sowie offiziellem Zeitstempel in Firestore gespeichert.',
+      submitBtn: 'Challenge absenden',
+      submittingBtn: 'Wird übermittelt...',
+      cooldownBtn: (s) => `Verfügbar in ${s}s`,
+      cooldownError: (s) =>
+        `Zum Schutz vor Mehrfacheinreichungen warten Sie bitte ${s} Sekunden, bevor Sie einen weiteren Fall senden.`,
+      submitError:
+        'Ihre Anmeldung konnte derzeit nicht abgeschlossen werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+    },
+    receipt: {
+      confirmedKicker: 'Anmeldung bestätigt · IA Labs Januar',
+      title: 'Einreichung erhalten',
+      folioLabel: 'Referenznummer',
+      submittedOnLabel: 'Eingereicht am',
+      applicantLabel: 'Einreichende Person',
+      emailLabel: 'Autorisierte E-Mail',
+      deptLabel: 'Abteilung / Bereich',
+      categoryModalityLabel: 'Kategorie & Format',
+      challengeTitleLabel: 'Titel der Challenge',
+      teamMembersLabel: 'Teammitglieder',
+      copyBtn: 'Beleg kopieren',
+      copiedBtn: 'Kopiert!',
+      downloadBtn: 'Herunterladen (.txt)',
+      downloadFilenamePrefix: 'IA-Labs-Beleg-',
+      cooldownActive: (s) =>
+        `Duplikatschutz aktiv (${s}s bis zur nächsten Einreichung)`,
+      cooldownReady:
+        'Bereit für eine weitere Einreichung, falls erforderlich.',
+      registerAnotherBtn: 'Weitere Challenge einreichen',
+      dateLocale: 'de-DE',
+    },
+    footer: {
+      navAria: 'Institutionelle Links',
+      overview: 'Überblick',
+      guide: 'Leitfaden',
+      faq: 'FAQ',
+      registration: 'Anmeldung',
+      copyright: 'Procurement AI Academy · IA Labs Ausgabe Januar',
+    },
+    errorBoundary: {
+      title: 'Ansicht konnte nicht geladen werden',
+      description:
+        'Bei der Darstellung der Anwendung ist ein vorübergehender Fehler aufgetreten. Sie können versuchen, die Ansicht neu zu laden.',
+      retryBtn: 'Erneut versuchen',
     },
   },
 };

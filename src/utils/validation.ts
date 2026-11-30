@@ -10,7 +10,7 @@ export const EMAIL_DOMAIN_REGEX =
   /^[a-zA-Z0-9._%+-]+@(vw\.com\.mx|proveed-vw\.com\.mx|outlook\.com)$/i;
 
 export const FULL_NAME_REGEX =
-  /^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+(?:\s+[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+)*$/;
+  /^[a-zA-ZäöüÄÖÜßáéíóúñÁÉÍÓÚÑ]+(?:\s+[a-zA-ZäöüÄÖÜßáéíóúñÁÉÍÓÚÑ]+)*$/;
 
 export const EDITION_LABEL = 'IA Labs - Enero' as const;
 
@@ -180,6 +180,39 @@ const VALIDATION_MESSAGES: Record<
     teammatesMax: (max) => `Must not exceed ${max} characters.`,
     commitmentRequired:
       'Please confirm your commitment to attend the January IA Labs sessions.',
+  },
+  de: {
+    fullNameRequired: 'Bitte geben Sie Ihren vollständigen Namen ein.',
+    fullNameMin: (min) => `Muss mindestens ${min} Zeichen lang sein.`,
+    fullNameMax: (max) => `Darf maximal ${max} Zeichen lang sein.`,
+    fullNameInvalid:
+      'Verwenden Sie nur Buchstaben und Leerzeichen (keine Zahlen oder Sonderzeichen).',
+    emailRequired:
+      'Bitte geben Sie Ihre geschäftliche oder autorisierte E-Mail-Adresse ein.',
+    emailMax: (max) =>
+      `Die E-Mail-Adresse darf maximal ${max} Zeichen lang sein.`,
+    emailDomainInvalid:
+      'Zulässig sind nur E-Mail-Adressen mit @vw.com.mx, @proveed-vw.com.mx oder @outlook.com.',
+    deptRequired: 'Bitte wählen Sie Ihre Abteilung oder Ihren Bereich aus.',
+    deptDetailRequired:
+      'Bitte geben Sie den Namen Ihrer Abteilung oder Ihres Bereichs an (mindestens 2 Zeichen).',
+    deptCombinedMax: (max) =>
+      `Abteilung und Detailangabe dürfen zusammen maximal ${max} Zeichen umfassen.`,
+    titleRequired: 'Bitte geben Sie einen kurzen Titel für Ihre Challenge ein.',
+    titleMin: (min) => `Der Titel muss mindestens ${min} Zeichen lang sein.`,
+    titleMax: (max) => `Der Titel darf maximal ${max} Zeichen lang sein.`,
+    problemRequired:
+      'Bitte beschreiben Sie das zugrunde liegende Problem, das Sie lösen möchten.',
+    problemRemaining: (missing, min) =>
+      `Es fehlen noch ${missing} Zeichen bis zum Minimum von ${min} Zeichen.`,
+    problemMax: (max) =>
+      `Sie haben das Maximum von ${max} Zeichen überschritten.`,
+    categoryInvalid:
+      'Bitte wählen Sie eine gültige Kategorie für Ihre Challenge aus.',
+    modalityInvalid: 'Bitte wählen Sie ein Teilnahmeformat aus.',
+    teammatesMax: (max) => `Darf maximal ${max} Zeichen lang sein.`,
+    commitmentRequired:
+      'Bitte bestätigen Sie Ihre Teilnahme an den IA Labs-Sessions im Januar.',
   },
 };
 

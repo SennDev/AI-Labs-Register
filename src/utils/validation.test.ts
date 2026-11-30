@@ -73,6 +73,11 @@ test('email validation allows only @vw.com.mx, @proveed-vw.com.mx, and @outlook.
       undefined,
       `Expected ${allowed} to be valid`
     );
+    assert.equal(
+      validateField('email', { ...base, email: allowed }, 'de'),
+      undefined,
+      `Expected ${allowed} to be valid`
+    );
   }
 
   for (const blocked of [
@@ -84,6 +89,7 @@ test('email validation allows only @vw.com.mx, @proveed-vw.com.mx, and @outlook.
   ]) {
     assert.ok(validateField('email', { ...base, email: blocked }, 'es'));
     assert.ok(validateField('email', { ...base, email: blocked }, 'en'));
+    assert.ok(validateField('email', { ...base, email: blocked }, 'de'));
   }
 
   assert.match(
@@ -94,15 +100,23 @@ test('email validation allows only @vw.com.mx, @proveed-vw.com.mx, and @outlook.
     validateField('email', { ...base, email: 'bad@gmail.com' }, 'en') ?? '',
     /Only email addresses ending in/
   );
+  assert.match(
+    validateField('email', { ...base, email: 'bad@gmail.com' }, 'de') ?? '',
+    /Zulässig sind nur E-Mail-Adressen/
+  );
 });
 
 test('fullName validation enforces letters/spaces and 5..100 characters', () => {
   const base = makeValidInput();
   assert.ok(validateField('fullName', { ...base, fullName: 'Ana' }, 'es'));
   assert.ok(validateField('fullName', { ...base, fullName: '     ' }, 'en'));
-  assert.ok(validateField('fullName', { ...base, fullName: 'Carlos 123' }, 'en'));
+  assert.ok(validateField('fullName', { ...base, fullName: 'Carlos 123' }, 'de'));
   assert.equal(
     validateField('fullName', { ...base, fullName: 'José Ángel Pérez' }, 'es'),
+    undefined
+  );
+  assert.equal(
+    validateField('fullName', { ...base, fullName: 'Jörg Weiß Schröder' }, 'de'),
     undefined
   );
 });
@@ -135,18 +149,20 @@ test('department composition preserves department codes and optional detail', ()
   assert.equal(composeDepartment('M-BM', ''), 'M-BM');
 });
 
-test('every stored category and modality has translations in both es and en', () => {
+test('every stored category and modality has translations in es, en, and de', () => {
   for (const cat of CHALLENGE_CATEGORIES) {
     assert.ok(CATEGORY_LABELS[cat].length > 0);
     assert.ok(TRANSLATIONS.es.form.categories[cat].length > 0);
     assert.ok(TRANSLATIONS.en.form.categories[cat].length > 0);
+    assert.ok(TRANSLATIONS.de.form.categories[cat].length > 0);
   }
   assert.equal(MODALITY_LABELS.Individual, 'Individual');
   assert.equal(MODALITY_LABELS['En equipo'], 'Team');
   assert.equal(TRANSLATIONS.es.form.modalities['En equipo'], 'En equipo');
   assert.equal(TRANSLATIONS.en.form.modalities['En equipo'], 'Team');
+  assert.equal(TRANSLATIONS.de.form.modalities['En equipo'], 'Im Team');
 
-  for (const lang of ['es', 'en'] as const) {
+  for (const lang of ['es', 'en', 'de'] as const) {
     assert.ok(TRANSLATIONS[lang].splash.title.length > 0);
     assert.ok(TRANSLATIONS[lang].splash.status.length > 0);
     assert.ok(TRANSLATIONS[lang].splash.kicker.length > 0);

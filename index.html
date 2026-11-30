@@ -34,13 +34,15 @@
           if (urlLang) {
             urlLang = urlLang.trim().toLowerCase();
           }
-          if (urlLang === 'en' || urlLang === 'es') {
+          if (urlLang === 'en' || urlLang === 'es' || urlLang === 'de') {
             document.documentElement.lang = urlLang;
             window.localStorage.setItem('ia_labs_lang', urlLang);
           } else {
             var savedLang = window.localStorage.getItem('ia_labs_lang');
             document.documentElement.lang =
-              savedLang === 'en' || savedLang === 'es' ? savedLang : 'es';
+              savedLang === 'en' || savedLang === 'es' || savedLang === 'de'
+                ? savedLang
+                : 'es';
           }
         } catch (e) {}
       })();

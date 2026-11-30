@@ -8,11 +8,13 @@ import {
   resolveInitialLanguage,
 } from './registrationHelpers';
 
-test('resolveInitialLanguage prioritizes ?lang=es|en over stored value and falls back cleanly', () => {
+test('resolveInitialLanguage prioritizes ?lang=es|en|de over stored value and falls back cleanly', () => {
   assert.equal(resolveInitialLanguage('?lang=en', 'es'), 'en');
   assert.equal(resolveInitialLanguage('?lang=ES', 'en'), 'es');
-  assert.equal(resolveInitialLanguage('?foo=bar&lang=en', null), 'en');
-  assert.equal(resolveInitialLanguage('?lang=fr', 'en'), 'en');
+  assert.equal(resolveInitialLanguage('?lang=de', 'es'), 'de');
+  assert.equal(resolveInitialLanguage('?lang=DE', 'en'), 'de');
+  assert.equal(resolveInitialLanguage('?foo=bar&lang=de', null), 'de');
+  assert.equal(resolveInitialLanguage('?lang=fr', 'de'), 'de');
   assert.equal(resolveInitialLanguage('', 'en'), 'en');
   assert.equal(resolveInitialLanguage('', null), 'es');
 });
@@ -72,4 +74,9 @@ test('formatReceiptText generates localized receipts for es and en including opt
   assert.match(enText, /Reference folio:/);
   assert.match(enText, /Data analysis & cross-referencing · Team/);
   assert.match(enText, /Team members: Roberto Díaz/);
+
+  const deText = formatReceiptText(sample, 'de');
+  assert.match(deText, /Referenznummer:/);
+  assert.match(deText, /Datenanalyse & Datenabgleich · Im Team/);
+  assert.match(deText, /Teammitglieder: Roberto Díaz/);
 });
