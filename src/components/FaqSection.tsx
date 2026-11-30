@@ -24,10 +24,10 @@ export function FaqSection({ lang }: FaqSectionProps) {
         <div className="mb-7 sm:mb-9 reveal-item">
           <div className="flex items-center gap-2.5 mb-2.5">
             <HelpCircle
-              className="w-5 h-5 text-[#008C82] dark:text-[#2DD4BF] shrink-0"
+              className="w-5 h-5 text-[#008C82] dark:text-[#C77DFF] shrink-0"
               aria-hidden="true"
             />
-            <span className="text-sm font-semibold text-[#008C82] dark:text-[#2DD4BF]">
+            <span className="text-sm font-semibold text-[#008C82] dark:text-[#C77DFF]">
               {t.kicker}
             </span>
           </div>
@@ -68,10 +68,10 @@ export function FaqSection({ lang }: FaqSectionProps) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`neo-inset faq-chevron-pill w-8 h-8 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 ${
+                      className={`faq-chevron-pill w-8 h-8 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 ${
                         isOpen
-                          ? 'rotate-180 text-[#008C82] dark:text-[#C2FE06]'
-                          : 'text-[#002733]/70 dark:text-[#CBE0E0]'
+                          ? 'neo-callout-lavender rotate-180 text-[#8B2EFF] dark:text-[#C2FE06]'
+                          : 'neo-inset text-[#002733]/70 dark:text-[#C77DFF]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />

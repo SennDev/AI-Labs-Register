@@ -44,7 +44,7 @@ export function ProblemGuideSection({
                   onError={() => setIconError(true)}
                 />
               )}
-              <span className="text-sm font-semibold text-[#008C82] dark:text-[#2DD4BF]">
+              <span className="text-sm font-semibold text-[#008C82] dark:text-[#C77DFF]">
                 {t.kicker}
               </span>
             </div>
@@ -66,10 +66,10 @@ export function ProblemGuideSection({
               triggerRipple(e);
               onApplyTemplate(t.templateText);
             }}
-            className="btn-neo inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold self-start md:self-auto shrink-0 cursor-pointer min-h-[44px]"
+            className="btn-violet-outline inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold self-start md:self-auto shrink-0 cursor-pointer min-h-[44px]"
           >
             <ClipboardCheck
-              className="w-4 h-4 text-[#008C82] dark:text-[#C2FE06] shrink-0"
+              className="w-4 h-4 shrink-0"
               aria-hidden="true"
             />
             {t.useTemplateBtn}
@@ -87,10 +87,10 @@ export function ProblemGuideSection({
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-5">
-                    <span className="font-mono-tabular text-sm font-semibold text-[#008C82] dark:text-[#C2FE06]">
+                    <span className="font-mono-tabular text-sm font-semibold text-[#008C82] dark:text-[#C77DFF]">
                       {card.step}
                     </span>
-                    <div className="neo-inset w-10 h-10 rounded-xl flex items-center justify-center text-[#008C82] dark:text-[#2DD4BF]">
+                    <div className="neo-callout-lavender w-10 h-10 rounded-xl flex items-center justify-center text-[#008C82] dark:text-[#C77DFF]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                   </div>
@@ -104,8 +104,8 @@ export function ProblemGuideSection({
                   </p>
                 </div>
 
-                <div className="neo-inset rounded-2xl p-4">
-                  <p className="text-xs sm:text-[13px] text-[#002733]/80 dark:text-[#D5E6E6] leading-relaxed">
+                <div className="neo-callout-lavender rounded-2xl p-4">
+                  <p className="text-xs sm:text-[13px] text-[#002733]/85 dark:text-[#E6F2F2] leading-relaxed">
                     {card.example}
                   </p>
                 </div>

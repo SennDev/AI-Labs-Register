@@ -22,8 +22,8 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* High-contrast VW Navy focal panel */}
-          <div className="lg:col-span-8 neo-navy-panel rounded-3xl p-7 sm:p-11 text-white flex flex-col justify-between">
+          {/* High-contrast VW Navy -> Midnight Violet focal panel */}
+          <div className="lg:col-span-8 neo-navy-panel accent-top-teal-lime rounded-3xl p-7 sm:p-11 text-white flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                 {!whiteLogoError ? (
@@ -40,10 +40,12 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
                   </span>
                 )}
 
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/80 tracking-wide">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/85 tracking-wide">
                   <span className="text-[#C2FE06] font-semibold">IA Labs</span>
                   <span aria-hidden="true">·</span>
-                  <span>{t.edition}</span>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FF3CAC] text-[#002733] text-[11px] font-bold tracking-wide whitespace-nowrap">
+                    {t.edition}
+                  </span>
                 </div>
               </div>
 
@@ -101,7 +103,7 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#008C82] dark:text-[#2DD4BF] tracking-wide">
+                  <p className="text-xs font-semibold text-[#008C82] dark:text-[#C77DFF] tracking-wide">
                     {t.openCall}
                   </p>
                   <h2 className="font-display text-xl font-bold text-[#002733] dark:text-white leading-snug">
@@ -115,7 +117,7 @@ export function HeroSection({ lang, onNavigateToForm }: HeroSectionProps) {
                   const Icon = highlightIcons[idx];
                   return (
                     <div key={item.title} className="flex items-start gap-3.5">
-                      <div className="neo-inset w-9 h-9 rounded-xl flex items-center justify-center text-[#008C82] dark:text-[#2DD4BF] shrink-0 mt-0.5">
+                      <div className="neo-callout-lavender w-9 h-9 rounded-xl flex items-center justify-center text-[#008C82] dark:text-[#C77DFF] shrink-0 mt-0.5">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <div>

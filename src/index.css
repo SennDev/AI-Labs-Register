@@ -3,16 +3,25 @@
 
 :root {
   --vw-navy: #002733;
+  --navy-deep: #041820;
   --academy-teal: #008C82;
   --ai-lime: #C2FE06;
   --mist: #F0F6F6;
   --white: #FFFFFF;
+  --midnight-violet: #1E0B4D;
+  --neon-violet: #8B2EFF;
+  --orchid-glow: #C77DFF;
+  --lavender-mist: #F3EEFF;
+  --pulse-pink: #FF3CAC;
 
   --surface-canvas: #F0F6F6;
+  --surface-card: #FFFFFF;
+  --surface-callout: #F3EEFF;
+  --surface-input: #FFFFFF;
   --surface-text: #002733;
-  --shadow-dark: rgba(0, 39, 51, 0.09);
-  --shadow-dark-deep: rgba(0, 39, 51, 0.14);
-  --shadow-light: rgba(255, 255, 255, 0.92);
+  --shadow-dark: rgba(0, 39, 51, 0.08);
+  --shadow-dark-deep: rgba(0, 39, 51, 0.13);
+  --shadow-light: rgba(255, 255, 255, 0.94);
 
   /* Tactile spring motion tokens */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -23,6 +32,9 @@
 html.dark {
   color-scheme: dark;
   --surface-canvas: #041820;
+  --surface-card: #002733;
+  --surface-callout: rgba(30, 11, 77, 0.42);
+  --surface-input: #03151D;
   --surface-text: #F0F6F6;
 }
 
@@ -58,61 +70,91 @@ html.dark {
   }
 
   html.dark select option {
-    background-color: #07222D;
+    background-color: #002733;
     color: #F0F6F6;
   }
 }
 
 /* ==========================================================================
-   Neomorphic Elevation System (Light Mist & Dark VW Midnight)
+   60-30-10 Surface System (Light: Mist/White/Lavender · Dark: Navy/Midnight)
    ========================================================================== */
 
 .neo-surface {
-  background-color: var(--mist);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background-color: var(--surface-card);
+  border: 1px solid rgba(0, 39, 51, 0.07);
   box-shadow:
-    12px 12px 26px var(--shadow-dark),
-    -12px -12px 26px var(--shadow-light);
+    0 14px 32px -8px var(--shadow-dark),
+    0 2px 6px rgba(0, 39, 51, 0.04);
 }
 
 html.dark .neo-surface {
-  background-color: #07222D;
+  background-color: #002733;
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     12px 12px 28px rgba(1, 10, 14, 0.68),
-    -8px -8px 20px rgba(20, 74, 92, 0.2);
+    -6px -6px 18px rgba(0, 140, 130, 0.08);
 }
 
 .neo-surface-elevated {
-  background: linear-gradient(145deg, #f5f9f9 0%, #eaf2f2 100%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 39, 51, 0.08);
   box-shadow:
-    14px 14px 32px rgba(0, 39, 51, 0.1),
-    -14px -14px 32px rgba(255, 255, 255, 0.96);
+    0 20px 44px -12px rgba(0, 39, 51, 0.11),
+    0 4px 12px rgba(0, 39, 51, 0.04);
 }
 
 html.dark .neo-surface-elevated {
-  background: linear-gradient(145deg, #082633 0%, #051B24 100%);
+  background: linear-gradient(155deg, #002D3B 0%, #00222D 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    16px 16px 34px rgba(1, 9, 13, 0.72),
-    -10px -10px 24px rgba(22, 82, 102, 0.18);
+    16px 18px 36px rgba(1, 9, 13, 0.74),
+    -8px -8px 22px rgba(0, 140, 130, 0.1);
 }
 
 .neo-surface-sm {
-  background-color: var(--mist);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    6px 6px 14px var(--shadow-dark),
-    -6px -6px 14px var(--shadow-light);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 39, 51, 0.08);
+  box-shadow: 0 6px 16px -4px var(--shadow-dark);
 }
 
 html.dark .neo-surface-sm {
-  background-color: #082734;
+  background-color: #031E28;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    6px 6px 16px rgba(1, 10, 14, 0.65),
-    -4px -4px 12px rgba(20, 74, 92, 0.18);
+  box-shadow: 6px 6px 16px rgba(1, 10, 14, 0.65);
+}
+
+/* Soft Lavender Mist helper callout (Light) / restrained Midnight tint (Dark) */
+.neo-callout-lavender {
+  background-color: #F3EEFF;
+  border: 1px solid rgba(139, 46, 255, 0.18);
+}
+
+html.dark .neo-callout-lavender {
+  background-color: rgba(30, 11, 77, 0.44);
+  border: 1px solid rgba(199, 125, 255, 0.24);
+}
+
+/* Delicate 2px top accent borders (strictly restrained) */
+.accent-top-teal-neon::before,
+.accent-top-teal-lime::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.accent-top-teal-neon::before {
+  background: linear-gradient(90deg, #008C82 0%, #8B2EFF 100%);
+}
+
+.accent-top-teal-lime::before {
+  background: linear-gradient(90deg, #008C82 0%, #C2FE06 100%);
 }
 
 .neo-card-interactive {
@@ -126,26 +168,27 @@ html.dark .neo-surface-sm {
 @media (hover: hover) {
   .neo-card-interactive:hover {
     transform: translateY(-3px) scale(1.01);
-    border-color: rgba(0, 140, 130, 0.24);
+    border-color: rgba(0, 140, 130, 0.28);
     box-shadow:
-      16px 18px 34px rgba(0, 39, 51, 0.12),
-      -12px -12px 28px rgba(255, 255, 255, 0.96);
+      0 20px 38px -10px rgba(0, 39, 51, 0.13),
+      0 4px 12px rgba(0, 140, 130, 0.07);
   }
 
   html.dark .neo-card-interactive:hover {
-    border-color: rgba(0, 196, 180, 0.3);
+    border-color: rgba(199, 125, 255, 0.34);
     box-shadow:
-      16px 18px 36px rgba(1, 10, 14, 0.78),
-      -10px -10px 24px rgba(22, 86, 106, 0.26);
+      16px 18px 36px rgba(1, 10, 14, 0.8),
+      -8px -8px 22px rgba(30, 11, 77, 0.26);
   }
 }
 
+/* Crisp, matte form fields & recessed containers */
 .neo-inset {
-  background-color: #e9f1f1;
-  border: 1px solid rgba(0, 39, 51, 0.06);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 39, 51, 0.14);
   box-shadow:
-    inset 4px 4px 10px rgba(0, 39, 51, 0.085),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+    inset 0 2px 5px rgba(0, 39, 51, 0.045),
+    0 1px 2px rgba(0, 39, 51, 0.03);
   transition:
     box-shadow 220ms var(--ease-soft),
     border-color 220ms var(--ease-soft),
@@ -153,41 +196,36 @@ html.dark .neo-surface-sm {
 }
 
 html.dark .neo-inset {
-  background-color: #03131A;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 4px 4px 10px rgba(1, 8, 12, 0.76),
-    inset -3px -3px 8px rgba(24, 84, 104, 0.16);
+  background-color: #03151D;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 2px 6px rgba(1, 8, 12, 0.65);
 }
 
 .neo-inset:focus,
 .neo-inset:focus-within {
-  background-color: #edf4f4;
+  background-color: #FFFFFF;
   border-color: var(--academy-teal);
   outline: none;
   box-shadow:
-    inset 4px 4px 10px rgba(0, 39, 51, 0.085),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.95),
+    inset 0 2px 4px rgba(0, 39, 51, 0.04),
     0 0 0 3px rgba(0, 140, 130, 0.18);
 }
 
 html.dark .neo-inset:focus,
 html.dark .neo-inset:focus-within {
-  background-color: #041720;
-  border-color: #00C4B4;
+  background-color: #041923;
+  border-color: #008C82;
   outline: none;
   box-shadow:
-    inset 4px 4px 10px rgba(1, 8, 12, 0.76),
-    inset -3px -3px 8px rgba(24, 84, 104, 0.18),
-    0 0 0 3px rgba(0, 196, 180, 0.24);
+    inset 0 2px 6px rgba(1, 8, 12, 0.65),
+    0 0 0 3px rgba(0, 140, 130, 0.28);
 }
 
 .neo-inset-error {
-  background-color: #f6eeee;
+  background-color: #FFF8F8;
   border-color: #b42318;
   box-shadow:
-    inset 4px 4px 10px rgba(180, 35, 24, 0.08),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.92),
+    inset 0 2px 4px rgba(180, 35, 24, 0.06),
     0 0 0 2px rgba(180, 35, 24, 0.14);
 }
 
@@ -195,34 +233,40 @@ html.dark .neo-inset-error {
   background-color: #1D1014;
   border-color: #F97066;
   box-shadow:
-    inset 4px 4px 10px rgba(10, 2, 4, 0.65),
+    inset 0 2px 6px rgba(10, 2, 4, 0.65),
     0 0 0 2px rgba(249, 112, 102, 0.22);
 }
 
 .neo-inset-valid {
-  border-color: rgba(0, 140, 130, 0.55);
+  border-color: rgba(0, 140, 130, 0.62);
 }
 
 html.dark .neo-inset-valid {
-  border-color: rgba(0, 196, 180, 0.6);
+  border-color: rgba(0, 196, 180, 0.65);
 }
 
+/* VW Navy -> Midnight Violet focal panel (Hero & Confirmation Folio header) */
 .neo-navy-panel {
-  background: radial-gradient(circle at 88% 14%, rgba(0, 140, 130, 0.24) 0%, rgba(0, 39, 51, 0) 48%),
-    linear-gradient(155deg, #003140 0%, #002733 65%, #001c25 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(0, 140, 130, 0.18) 0%, rgba(0, 39, 51, 0) 46%),
+    radial-gradient(circle at 12% 88%, rgba(139, 46, 255, 0.08) 0%, rgba(30, 11, 77, 0) 50%),
+    linear-gradient(145deg, #002733 0%, #091D39 55%, #1E0B4D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    18px 22px 44px rgba(0, 39, 51, 0.22),
-    -10px -10px 28px rgba(255, 255, 255, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 22px 46px -12px rgba(0, 39, 51, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 html.dark .neo-navy-panel {
-  background: radial-gradient(circle at 88% 14%, rgba(0, 140, 130, 0.28) 0%, rgba(0, 39, 51, 0) 52%),
-    linear-gradient(155deg, #083242 0%, #04202B 68%, #02141B 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(circle at 90% 12%, rgba(0, 140, 130, 0.22) 0%, rgba(0, 39, 51, 0) 48%),
+    radial-gradient(circle at 12% 88%, rgba(199, 125, 255, 0.08) 0%, rgba(30, 11, 77, 0) 52%),
+    linear-gradient(145deg, #002733 0%, #0C1A3D 52%, #1E0B4D 100%);
+  border: 1px solid rgba(199, 125, 255, 0.22);
   box-shadow:
-    18px 22px 44px rgba(1, 9, 13, 0.72),
-    -8px -8px 22px rgba(20, 74, 92, 0.2),
+    18px 22px 44px rgba(1, 9, 13, 0.76),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
@@ -238,7 +282,7 @@ html.dark .neo-navy-panel {
   font-weight: 700;
   box-shadow:
     0 8px 20px -4px rgba(0, 39, 51, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition:
     transform 240ms var(--ease-spring),
     box-shadow 220ms var(--ease-soft),
@@ -251,7 +295,7 @@ html.dark .neo-navy-panel {
   transform: translateY(-2px) scale(1.025);
   box-shadow:
     0 12px 26px -4px rgba(0, 39, 51, 0.3),
-    0 0 0 3px rgba(194, 254, 6, 0.36);
+    0 0 0 3px rgba(194, 254, 6, 0.38);
 }
 
 .btn-lime:active:not(:disabled) {
@@ -270,12 +314,10 @@ html.dark .neo-navy-panel {
 .btn-neo {
   position: relative;
   overflow: hidden;
-  background-color: var(--mist);
+  background-color: #FFFFFF;
   color: var(--vw-navy);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    6px 6px 14px var(--shadow-dark),
-    -6px -6px 14px var(--shadow-light);
+  border: 1px solid rgba(0, 39, 51, 0.14);
+  box-shadow: 0 4px 12px -2px var(--shadow-dark);
   transition:
     transform 240ms var(--ease-spring),
     box-shadow 220ms var(--ease-soft),
@@ -286,48 +328,87 @@ html.dark .neo-navy-panel {
 }
 
 html.dark .btn-neo {
-  background-color: #082734;
+  background-color: #031E28;
   color: #E6F2F2;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    6px 6px 14px rgba(1, 10, 14, 0.6),
-    -4px -4px 10px rgba(22, 82, 102, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 14px rgba(1, 10, 14, 0.55);
 }
 
 .btn-neo:hover:not(:disabled) {
-  color: var(--academy-teal);
+  color: var(--neon-violet);
+  border-color: rgba(139, 46, 255, 0.45);
+  background-color: #FAF8FF;
   transform: translateY(-1.5px) scale(1.02);
-  box-shadow:
-    8px 10px 18px var(--shadow-dark-deep),
-    -6px -6px 16px var(--shadow-light);
+  box-shadow: 0 8px 18px -4px rgba(139, 46, 255, 0.16);
 }
 
 html.dark .btn-neo:hover:not(:disabled) {
-  color: #C2FE06;
-  border-color: rgba(194, 254, 6, 0.35);
-  box-shadow:
-    8px 10px 18px rgba(1, 10, 14, 0.72),
-    -4px -4px 12px rgba(22, 82, 102, 0.24);
+  color: #C77DFF;
+  border-color: rgba(199, 125, 255, 0.5);
+  background-color: #16143A;
+  box-shadow: 0 8px 18px rgba(1, 10, 14, 0.72);
 }
 
 .btn-neo:active:not(:disabled) {
-  background-color: #e9f1f1;
-  color: var(--academy-teal);
-  border-color: rgba(0, 140, 130, 0.45);
-  box-shadow:
-    inset 4px 4px 10px rgba(0, 39, 51, 0.1),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.94);
+  background-color: #F3EEFF;
+  color: var(--neon-violet);
+  border-color: rgba(139, 46, 255, 0.55);
+  box-shadow: inset 0 2px 6px rgba(139, 46, 255, 0.12);
   transform: translateY(1px) scale(0.965);
   transition-duration: 105ms;
 }
 
+/* Secondary outline button anchored by Neon Violet (Light) / Orchid Glow (Dark) */
+.btn-violet-outline {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #8B2EFF;
+  border: 1.5px solid rgba(139, 46, 255, 0.55);
+  box-shadow: 0 4px 12px -4px rgba(139, 46, 255, 0.12);
+  transition:
+    transform 240ms var(--ease-spring),
+    box-shadow 220ms var(--ease-soft),
+    color 160ms var(--ease-soft),
+    background-color 160ms var(--ease-soft),
+    border-color 160ms var(--ease-soft);
+  will-change: transform;
+}
+
+html.dark .btn-violet-outline {
+  background-color: #002733;
+  color: #C77DFF;
+  border: 1.5px solid rgba(199, 125, 255, 0.55);
+  box-shadow: 0 6px 14px rgba(1, 10, 14, 0.55);
+}
+
+.btn-violet-outline:hover:not(:disabled) {
+  background-color: #F3EEFF;
+  border-color: #8B2EFF;
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow: 0 8px 18px -4px rgba(139, 46, 255, 0.22);
+}
+
+html.dark .btn-violet-outline:hover:not(:disabled) {
+  background-color: #1E0B4D;
+  color: #FFFFFF;
+  border-color: #C77DFF;
+  box-shadow: 0 8px 20px rgba(30, 11, 77, 0.65);
+}
+
+.btn-violet-outline:active:not(:disabled) {
+  transform: translateY(1px) scale(0.965);
+  transition-duration: 105ms;
+}
+
+/* Selected category & modality chips (Neon Violet light / Orchid + Midnight dark) */
 .btn-neo-active {
-  background-color: #e9f1f1;
-  color: var(--academy-teal);
-  border-color: rgba(0, 140, 130, 0.45);
+  background-color: #F3EEFF;
+  color: #002733;
+  border: 1.5px solid #8B2EFF;
   box-shadow:
-    inset 4px 4px 10px rgba(0, 39, 51, 0.09),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.94);
+    0 6px 16px -4px rgba(139, 46, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition:
     transform 240ms var(--ease-spring),
     box-shadow 220ms var(--ease-soft),
@@ -345,12 +426,12 @@ html.dark .btn-neo:hover:not(:disabled) {
 
 html.dark .btn-neo:active:not(:disabled),
 html.dark .btn-neo-active {
-  background-color: #03151D;
+  background-color: #1E0B4D;
   color: #FFFFFF;
-  border-color: rgba(0, 196, 180, 0.65);
+  border-color: #C77DFF;
   box-shadow:
-    inset 4px 4px 10px rgba(1, 8, 12, 0.78),
-    inset -3px -3px 8px rgba(24, 84, 104, 0.16);
+    0 6px 18px -4px rgba(199, 125, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .btn-spring-pill {
@@ -514,6 +595,7 @@ html.dark :focus-visible {
   }
   .btn-lime,
   .btn-neo,
+  .btn-violet-outline,
   .btn-neo-active,
   .btn-spring-pill,
   .neo-card-interactive,

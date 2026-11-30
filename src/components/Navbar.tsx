@@ -80,25 +80,25 @@ export function Navbar({
         >
           <a
             href="#inicio"
-            className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
+            className="hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#8B2EFF] dark:hover:border-[#C2FE06]"
           >
             {t.overview}
           </a>
           <a
             href="#guia"
-            className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
+            className="hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#8B2EFF] dark:hover:border-[#C2FE06]"
           >
             {t.guide}
           </a>
           <a
             href="#faq"
-            className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
+            className="hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#8B2EFF] dark:hover:border-[#C2FE06]"
           >
             {t.faq}
           </a>
           <a
             href="#registro"
-            className="hover:text-[#008C82] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#008C82] dark:hover:border-[#C2FE06]"
+            className="hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#8B2EFF] dark:hover:border-[#C2FE06]"
           >
             {t.registration}
           </a>
@@ -124,7 +124,7 @@ export function Navbar({
                   className={`btn-spring-pill px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap min-h-[30px] ${
                     active
                       ? 'bg-[#008C82] text-white dark:bg-[#C2FE06] dark:text-[#002733] shadow-sm'
-                      : 'text-[#002733]/70 dark:text-[#CBE0E0] hover:text-[#002733] dark:hover:text-white'
+                      : 'text-[#002733]/75 dark:text-[#CBE0E0] hover:text-[#8B2EFF] dark:hover:text-[#C77DFF]'
                   }`}
                 >
                   {code.toUpperCase()}
@@ -180,25 +180,25 @@ export function Navbar({
       >
         <a
           href="#inicio"
-          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.overview}
         </a>
         <a
           href="#guia"
-          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.guide}
         </a>
         <a
           href="#faq"
-          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#008C82] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg hover:text-[#8B2EFF] dark:hover:text-[#C2FE06] whitespace-nowrap shrink-0"
         >
           {t.faq}
         </a>
         <a
           href="#registro"
-          className="btn-spring-pill px-2 py-1.5 rounded-lg text-[#008C82] dark:text-[#C2FE06] font-bold hover:opacity-85 whitespace-nowrap shrink-0"
+          className="btn-spring-pill px-2 py-1.5 rounded-lg text-[#8B2EFF] dark:text-[#C2FE06] font-bold hover:opacity-85 whitespace-nowrap shrink-0"
         >
           {t.registration}
         </a>

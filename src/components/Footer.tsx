@@ -10,7 +10,7 @@ export function Footer({ lang }: FooterProps) {
   const t = TRANSLATIONS[lang].footer;
 
   return (
-    <footer className="bg-[#002733] dark:bg-[#021016] text-white mt-12 py-10 px-4 sm:px-6 border-t border-transparent dark:border-white/10 transition-colors duration-200">
+    <footer className="relative overflow-hidden accent-top-teal-neon bg-[#002733] dark:bg-[#021016] text-white mt-12 py-10 px-4 sm:px-6 transition-colors duration-200">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           {!logoError ? (

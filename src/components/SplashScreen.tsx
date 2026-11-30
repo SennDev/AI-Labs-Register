@@ -100,10 +100,10 @@ export function SplashScreen({ theme, lang, onFinish }: SplashScreenProps) {
         exiting ? 'opacity-0 scale-[0.985] pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
-      {/* Subtle radial teal ambient backdrop */}
+      {/* Ultra-low-opacity radial ambient backdrop (<= 8%) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(0,140,130,0.12)_0%,transparent_58%)] dark:bg-[radial-gradient(circle_at_center,rgba(0,140,130,0.22)_0%,rgba(194,254,6,0.03)_35%,transparent_65%)]"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(0,140,130,0.08)_0%,rgba(139,46,255,0.04)_38%,transparent_64%)] dark:bg-[radial-gradient(circle_at_center,rgba(0,140,130,0.08)_0%,rgba(30,11,77,0.35)_38%,transparent_68%)]"
       />
 
       <div className="relative neo-surface-elevated rounded-3xl px-8 py-9 sm:px-10 sm:py-10 w-full max-w-xs sm:max-w-sm flex flex-col items-center text-center">
@@ -144,7 +144,7 @@ export function SplashScreen({ theme, lang, onFinish }: SplashScreenProps) {
           </div>
         </div>
 
-        <p className="text-xs font-semibold tracking-wide text-[#008C82] dark:text-[#2DD4BF]">
+        <p className="text-xs font-semibold tracking-wide text-[#008C82] dark:text-[#C77DFF]">
           {t.kicker}
         </p>
         <h2 className="font-display text-xl font-bold tracking-tight text-[#002733] dark:text-white mt-1">
