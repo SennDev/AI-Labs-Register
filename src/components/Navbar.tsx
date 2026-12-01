@@ -110,8 +110,15 @@ export function Navbar({
             role="group"
             aria-label={t.langGroupAria}
             data-testid="lang-switcher"
-            className="neo-inset inline-flex items-center rounded-xl p-1 gap-0.5 shrink-0 min-h-[40px]"
+            className="lang-glass-track relative inline-grid grid-cols-3 items-center rounded-xl p-1 shrink-0 min-h-[40px]"
           >
+            <span
+              aria-hidden="true"
+              className="lang-glass-thumb pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-lg"
+              style={{
+                transform: `translateX(${(['es', 'en', 'de'] as const).indexOf(lang) * 100}%)`,
+              }}
+            />
             {(['es', 'en', 'de'] as const).map((code) => {
               const active = lang === code;
               return (
@@ -121,9 +128,9 @@ export function Navbar({
                   onClick={() => onChangeLang(code)}
                   aria-pressed={active}
                   data-testid={`lang-btn-${code}`}
-                  className={`btn-spring-pill px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap min-h-[30px] ${
+                  className={`relative z-10 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap min-h-[30px] text-center transition-colors duration-200 active:scale-[0.94] ${
                     active
-                      ? 'bg-[#008C82] text-white dark:bg-[#C2FE06] dark:text-[#002733] shadow-sm'
+                      ? 'text-white dark:text-[#002733]'
                       : 'text-[#002733]/75 dark:text-[#CBE0E0] hover:text-[#8B2EFF] dark:hover:text-[#C77DFF]'
                   }`}
                 >
